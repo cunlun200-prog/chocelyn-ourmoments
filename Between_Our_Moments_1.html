@@ -1,0 +1,5114 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Between Our Moments | Chovy × Doran</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
+}
+
+body {
+    background: #070c18;
+    color: #e8edf7;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse, #172746 0%, #070c18 70%);
+    padding: 50px 20px;
+}
+
+.eyebrow {
+    color: #c4ad83;
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 8vw, 90px);
+    font-weight: 400;
+    margin-top: 25px;
+}
+
+.hero p {
+    color: #929eb5;
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.enter {
+    margin-top: 35px;
+    border: 1px solid #b9a77f;
+    background: transparent;
+    color: white;
+    padding: 14px 30px;
+    letter-spacing: 3px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enter:hover {
+    background: #b9a77f;
+    color: #070c18;
+}
+
+
+/* NAVIGATION */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 34px;
+    padding: 18px 14px;
+    background: rgba(7,12,24,.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(161,187,231,.14);
+}
+.nav a {
+    color: #9eacc3;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+.nav a:hover { color: #e8d5a7; }
+
+/* CONSTELLATION */
+
+.map-section {
+    padding: 70px 20px 100px;
+    text-align: center;
+}
+
+.map-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    font-weight: 400;
+}
+
+.map-subtitle {
+    color: #8491aa;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+.map-instruction {
+    color: #8491aa;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+.map-wrapper {
+    width: 100%;
+    max-width: 1300px;
+    margin: 55px auto 0;
+    position: relative;
+    min-height: 740px;
+    border: 1px solid rgba(161,187,231,.12);
+    border-radius: 20px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(44,72,119,.18), transparent 70%),
+      #090f20;
+}
+
+.map-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, white 50%, transparent),
+      radial-gradient(1px 1px at 80% 30%, white 50%, transparent),
+      radial-gradient(1px 1px at 45% 80%, white 50%, transparent),
+      radial-gradient(2px 2px at 90% 85%, white 50%, transparent),
+      radial-gradient(1px 1px at 25% 65%, white 50%, transparent);
+    background-size: 180px 180px;
+    opacity: .4;
+}
+
+.constellation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+}
+
+.constellation line,
+.constellation path {
+    stroke: #91b8ee;
+    stroke-width: 1.1;
+    fill: none;
+    opacity: .35;
+    stroke-dasharray: 5 6;
+}
+
+.constellation circle {
+    fill: #d6e7ff;
+    opacity: .55;
+}
+
+.constellation .journey-trail {
+    fill: none;
+    stroke: #ffe6a3;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3px #ffd36b);
+    opacity: .95;
+    stroke-dasharray: 46 1000;
+    stroke-dashoffset: 0;
+    animation: journeyTrail var(--journey-duration, 30s) linear infinite;
+}
+
+.constellation .journey-firework-ray {
+    stroke: #fff1c8;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px #ffd36b);
+    stroke-dasharray: 12 30;
+    stroke-dashoffset: 12;
+    opacity: 0;
+    animation: journeyFirework var(--journey-duration, 30s) ease-out infinite;
+    animation-delay: var(--journey-delay, 0s);
+}
+
+.decorative-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.decorative-star {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: #f7eed8;
+    opacity: var(--decorative-opacity, .5);
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 2px var(--decorative-glow, #e8d9b8));
+    animation: distantStarTwinkle 6s ease-in-out infinite;
+}
+
+.decorative-star--northwest {
+    left: 5%;
+    top: 10%;
+    width: 4px;
+    height: 4px;
+    --decorative-opacity: .48;
+    --decorative-glow: #e8d6aa;
+    animation-duration: 5.8s;
+    animation-delay: -1.2s;
+}
+
+.decorative-star--northeast {
+    left: 95%;
+    top: 10%;
+    width: 5px;
+    height: 5px;
+    --decorative-opacity: .58;
+    --decorative-glow: #dce8ff;
+    animation-duration: 6.5s;
+    animation-delay: -3.4s;
+}
+
+.decorative-star--west {
+    left: 5%;
+    top: 48%;
+    width: 6px;
+    height: 6px;
+    --decorative-opacity: .42;
+    --decorative-glow: #e8d6aa;
+    animation-duration: 7s;
+    animation-delay: -2.1s;
+}
+
+.decorative-star--east {
+    left: 95%;
+    top: 40%;
+    width: 4px;
+    height: 4px;
+    --decorative-opacity: .55;
+    --decorative-glow: #dce8ff;
+    animation-duration: 5.4s;
+    animation-delay: -4s;
+}
+
+.decorative-star--southwest {
+    left: 5%;
+    top: 88%;
+    width: 5px;
+    height: 5px;
+    --decorative-opacity: .5;
+    --decorative-glow: #dce8ff;
+    animation-duration: 6.8s;
+    animation-delay: -2.8s;
+}
+
+.decorative-star--southeast {
+    left: 95%;
+    top: 67%;
+    width: 6px;
+    height: 6px;
+    --decorative-opacity: .44;
+    --decorative-glow: #e8d6aa;
+    animation-duration: 7.2s;
+    animation-delay: -1.7s;
+}
+
+.decorative-star--south {
+    left: 47%;
+    top: 96%;
+    width: 4px;
+    height: 4px;
+    --decorative-opacity: .56;
+    --decorative-glow: #dce8ff;
+    animation-duration: 6.2s;
+    animation-delay: -4.6s;
+}
+
+@keyframes distantStarTwinkle {
+    0%, 100% {
+        filter: drop-shadow(0 0 2px var(--decorative-glow));
+        transform: translate(-50%, -50%) scale(.88);
+    }
+    50% {
+        filter: drop-shadow(0 0 5px var(--decorative-glow));
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+/* YEAR LABELS */
+
+.year-label {
+    position: absolute;
+    color: #c5ae83;
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: .8;
+    white-space: nowrap;
+}
+
+/* STAR NODES */
+
+.star-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.star {
+    --star-color: #e4f0ff;
+    width: 18px;
+    height: 18px;
+    display: block;
+    background: var(--star-color);
+    clip-path: polygon(
+      50% 0%, 61% 37%, 100% 50%,
+      61% 63%, 50% 100%,
+      39% 63%, 0% 50%, 39% 37%
+    );
+    filter: drop-shadow(0 0 5px var(--star-color));
+    box-shadow: 0 0 20px #8ebcff;
+    animation: starTwinkle 2.8s ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s), var(--journey-delay, 0s);
+    animation-name: starTwinkle, journeyStarPulse;
+    animation-duration: 2.8s, var(--journey-duration, 30s);
+    animation-timing-function: ease-in-out, linear;
+    animation-iteration-count: infinite, infinite;
+    transition: .3s;
+}
+
+.star-node.major .star {
+    width: 28px;
+    height: 28px;
+    --star-color: #fff2c9;
+    filter: drop-shadow(0 0 10px var(--star-color));
+}
+
+.star-node.year-gold .star {
+    --star-color: #f4d98e;
+    animation-name: goldStarTwinkle, journeyStarPulse;
+}
+
+.star-node.year-white .star {
+    --star-color: #ffffff;
+}
+
+.star-node:not(.major) .star {
+    width: 15px;
+    height: 15px;
+}
+
+.star-node.year-2022 .star,
+.star-node.year-2023 .star {
+    width: 30px;
+    height: 30px;
+}
+
+.star-node.year-2020 .star {
+    width: 30px;
+    height: 30px;
+}
+
+.star-node.year-2021 .star,
+.star-node.year-2025 .star,
+.star-node.year-2026 .star {
+    width: 25px;
+    height: 25px;
+}
+
+.star-node.year-2024 .star {
+    width: 25px;
+    height: 25px;
+}
+
+.star-node[aria-label="2019 - First Encounter"] .star {
+    width: 18px;
+    height: 18px;
+}
+
+.star-node[aria-label="2020 - Beyond the Sky"] .star,
+.star-node[aria-label="2022 - Starlight"] .star,
+.star-node[aria-label="2023 - Our Moment"] .star,
+.star-node[aria-label="2023 - The Promise"] .star {
+    width: 20px;
+    height: 20px;
+}
+
+.star-node:hover .star {
+    transform: scale(1.8);
+    filter: drop-shadow(0 0 15px var(--star-color));
+}
+
+.extra-exhibition-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.extra-exhibition-star {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+}
+
+.extra-exhibition-star:focus-visible {
+    outline: 1px solid rgba(232, 214, 170, .8);
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+.extra-exhibition-star-glyph {
+    --extra-star-color: #fff1d2;
+    --extra-star-glow: #f6dda0;
+    width: 14px;
+    height: 14px;
+    display: block;
+    background: var(--extra-star-color);
+    clip-path: polygon(
+      50% 0%, 61% 37%, 100% 50%,
+      61% 63%, 50% 100%,
+      39% 63%, 0% 50%, 39% 37%
+    );
+    filter: drop-shadow(0 0 4px var(--extra-star-glow));
+    opacity: .75;
+    animation: extraExhibitionTwinkle 4.8s ease-in-out infinite;
+    animation-delay: var(--extra-star-delay, 0s);
+    transition: filter .3s, transform .3s;
+}
+
+.extra-exhibition-star--champagne .extra-exhibition-star-glyph {
+    --extra-star-color: #fff1c8;
+    --extra-star-glow: #f6dda0;
+}
+
+.extra-exhibition-star--silver-blue .extra-exhibition-star-glyph {
+    --extra-star-color: #edf4ff;
+    --extra-star-glow: #cbdcff;
+}
+
+.extra-exhibition-star--soft-gold .extra-exhibition-star-glyph {
+    --extra-star-color: #fff5d8;
+    --extra-star-glow: #f5dca8;
+}
+
+.extra-exhibition-star:hover .extra-exhibition-star-glyph,
+.extra-exhibition-star:focus-visible .extra-exhibition-star-glyph {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 10px var(--extra-star-glow));
+}
+
+@keyframes extraExhibitionTwinkle {
+    0%, 100% {
+        opacity: .55;
+        filter: drop-shadow(0 0 3px var(--extra-star-glow)) brightness(.95);
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 11px var(--extra-star-glow)) brightness(1.3);
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: .7;
+        filter: drop-shadow(0 0 4px var(--star-color)) brightness(.9);
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 13px var(--star-color)) brightness(1.5);
+    }
+}
+
+@keyframes goldStarTwinkle {
+    0%, 100% {
+        opacity: .78;
+        background-color: #f0d17a;
+        filter: drop-shadow(0 0 5px #e8c46b) brightness(1);
+    }
+    50% {
+        opacity: 1;
+        background-color: #fff3ce;
+        filter: drop-shadow(0 0 15px #ffe8a6) brightness(1.25);
+    }
+}
+
+@keyframes journeyTrail {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+@keyframes journeyStarPulse {
+    0%, 1% {
+        scale: 1;
+        filter: drop-shadow(0 0 6px var(--star-color)) brightness(1);
+    }
+    2% {
+        scale: 2.2;
+        filter: drop-shadow(0 0 24px var(--star-color)) brightness(2);
+    }
+    4% {
+        scale: 1.35;
+        filter: drop-shadow(0 0 14px var(--star-color)) brightness(1.5);
+    }
+    7%, 100% {
+        scale: 1;
+        filter: drop-shadow(0 0 6px var(--star-color)) brightness(1);
+    }
+}
+
+@keyframes journeyFirework {
+    0%, 1% {
+        opacity: 0;
+        stroke-dashoffset: 12;
+    }
+    2% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+    5%, 100% {
+        opacity: 0;
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .star-node.year-gold .star,
+    .decorative-star,
+    .extra-exhibition-star-glyph,
+    .journey-trail,
+    .journey-firework-ray,
+    .artwork-transition,
+    .ending::before,
+    .ending h2 { animation: none; }
+
+    .journey-trail,
+    .journey-firework-ray { display: none; }
+
+    .modal-image,
+    .extra-exhibition-image { transition: none; }
+}
+
+.star-name {
+    font-size: 10px;
+    color: #a9b8d2;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.star-node:hover .star-name {
+    color: #fff;
+}
+
+.star-number {
+    font-size: 9px;
+    color: #c5ae83;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(3,7,15,.96);
+    backdrop-filter: blur(15px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    max-width: 1050px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    position: relative;
+}
+
+.modal-image {
+    width: auto;
+    height: auto;
+    max-width: 65%;
+    max-height: 80vh;
+    object-fit: contain;
+    filter: drop-shadow(0 0 24px var(--artwork-glow-color, rgba(197,174,131,.45)));
+    transition: filter .65s ease, opacity .3s ease;
+}
+
+.artwork-transition {
+    animation: artworkTransition .48s ease-out both;
+}
+
+@keyframes artworkTransition {
+    from {
+        opacity: .25;
+        transform: translateX(var(--artwork-transition-offset, 12px)) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.modal-info {
+    max-width: 330px;
+    width: 100%;
+}
+
+.modal-year {
+    color: #c5ae83;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.modal-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 400;
+    margin-top: 20px;
+}
+
+.modal-info .modal-subtitle {
+    color: #d8c49a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.modal-info p {
+    color: #a1acc0;
+    font-size: 12px;
+    line-height: 2.2;
+    margin-top: 20px;
+    white-space: pre-line;
+}
+
+.external-link {
+    display: inline-block;
+    color: #d8c49a;
+    text-decoration: none;
+    border-bottom: 1px solid #8c7954;
+    padding-bottom: 8px;
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 32px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.extra-exhibition-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    width: 100%;
+    max-width: 1150px;
+    max-height: 90vh;
+}
+
+.extra-exhibition-image {
+    display: block;
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    max-width: min(68vw, 760px);
+    max-height: 80vh;
+    object-fit: contain;
+    filter: drop-shadow(0 0 24px var(--artwork-glow-color, rgba(197,174,131,.45)));
+    transition: filter .65s ease, opacity .3s ease;
+}
+
+.extra-exhibition-info {
+    max-width: 320px;
+    width: 100%;
+}
+
+.extra-exhibition-kicker {
+    color: #c5ae83;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.extra-exhibition-info h2 {
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 400;
+}
+
+.extra-exhibition-info p {
+    margin-top: 20px;
+    color: #a1acc0;
+    font-size: 12px;
+    line-height: 2.2;
+    white-space: pre-line;
+}
+
+.extra-exhibition-modal.image-preview .extra-exhibition-content {
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+.extra-exhibition-modal.image-preview .extra-exhibition-image {
+    max-width: calc(100vw - 60px);
+    max-height: calc(100vh - 60px);
+}
+.extra-exhibition-modal.image-preview .extra-exhibition-info {
+    display: none;
+}
+
+.modal-nav {
+    margin-top: 35px;
+    display: flex;
+    gap: 20px;
+}
+
+.modal-nav button {
+    background: transparent;
+    border: none;
+    color: #aab5c8;
+    cursor: pointer;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.modal-nav button:disabled,
+.year-navigation button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+.year-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+.year-navigation button {
+    padding: 9px 12px;
+    border: 1px solid rgba(211,188,143,.35);
+    background: rgba(211,188,143,.06);
+    color: #d7c49f;
+    cursor: pointer;
+    font: inherit;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+.year-navigation button:not(:disabled):hover {
+    background: rgba(211,188,143,.16);
+}
+
+/* FOOTER */
+
+.ending {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+    padding: 110px 20px;
+    background: radial-gradient(ellipse, #172746, #070c18 70%);
+}
+
+.ending::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(86vw, 720px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 232, 183, .28) 0%,
+        rgba(194, 214, 246, .16) 34%,
+        rgba(194, 214, 246, 0) 69%
+    );
+    filter: blur(12px);
+    opacity: .2;
+    transform: translate(-50%, -50%) scale(.2);
+    z-index: 0;
+    pointer-events: none;
+    animation: epilogueGlow 12s ease-out infinite;
+}
+
+.ending > * {
+    position: relative;
+    z-index: 1;
+}
+
+.ending h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    font-weight: 400;
+    color: #f5ead2;
+    text-shadow: 0 0 9px rgba(235, 209, 158, .32);
+    animation: epilogueTitleShimmer 8s ease-in-out infinite;
+}
+
+@keyframes epilogueGlow {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.18);
+        filter: blur(5px);
+    }
+    24% {
+        opacity: .78;
+    }
+    76% {
+        opacity: .28;
+        transform: translate(-50%, -50%) scale(1.08);
+        filter: blur(22px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.32);
+        filter: blur(30px);
+    }
+}
+
+@keyframes epilogueTitleShimmer {
+    0%, 100% {
+        color: #f5ead2;
+        text-shadow: 0 0 8px rgba(235, 209, 158, .28);
+    }
+    50% {
+        color: #fff9e9;
+        text-shadow:
+            0 0 12px rgba(255, 232, 183, .68),
+            0 0 28px rgba(194, 214, 246, .28);
+    }
+}
+
+.ending p {
+    margin-top: 20px;
+    color: #929eb5;
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+.wedding-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 620px;
+    display: grid;
+    place-items: center;
+    padding: 100px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(88, 121, 178, .22), transparent 42%),
+        linear-gradient(180deg, #070c18, #0b1428 50%, #070c18);
+}
+
+.wedding-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 72% 28%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 28% 78%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 88% 68%, #fff 50%, transparent);
+    background-size: 240px 240px;
+    opacity: .38;
+}
+
+.wedding-intro,
+.wedding-card {
+    position: relative;
+    z-index: 1;
+}
+
+.wedding-intro {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+}
+
+.wedding-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 400;
+}
+
+.wedding-intro p {
+    max-width: 520px;
+    color: #9aa7bc;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.wedding-star {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(.35);
+    transition: opacity .6s ease, transform .6s ease, visibility 0s .6s;
+}
+
+.wedding-section.final-moment-ready .wedding-star {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    transition-delay: 0s;
+}
+
+.wedding-star:disabled {
+    cursor: default;
+}
+
+.wedding-star::before,
+.wedding-star::after {
+    content: "";
+    position: absolute;
+    inset: 30px;
+    background: #fff1c8;
+    transform: rotate(45deg);
+    filter: drop-shadow(0 0 8px #f4d98e) drop-shadow(0 0 24px #cbdcff);
+    animation: weddingStarPulse 1.8s ease-in-out infinite;
+}
+
+.wedding-star::after {
+    transform: rotate(0deg);
+}
+
+.wedding-star:hover::before,
+.wedding-star:hover::after,
+.wedding-star:focus-visible::before,
+.wedding-star:focus-visible::after {
+    filter: drop-shadow(0 0 12px #fff4cf) drop-shadow(0 0 34px #f4d98e);
+}
+
+.wedding-star:focus-visible {
+    outline: 1px solid #f4d98e;
+    outline-offset: 7px;
+}
+
+.wedding-star-label {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: max-content;
+    transform: translateX(-50%);
+    color: #d8c49a;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@keyframes weddingStarPulse {
+    0%, 100% { opacity: .7; transform: scale(.82) rotate(45deg); }
+    50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+}
+
+.wedding-star::after {
+    animation-name: weddingStarPulseAlt;
+}
+
+@keyframes weddingStarPulseAlt {
+    0%, 100% { opacity: .7; transform: scale(.82); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+
+.wedding-card {
+    position: relative;
+    display: none;
+    width: min(920px, 100%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+    perspective: 1800px;
+    border: 1px solid var(--wedding-border-color, rgba(218, 195, 145, .55));
+    border-radius: 18px;
+    background: #f6efe3;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, .55), 0 0 40px rgba(197, 174, 131, .18);
+    color: #392e26;
+    text-align: left;
+    transform-origin: center top;
+}
+
+.wedding-card.active {
+    display: grid;
+    animation: weddingCardReveal .85s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.wedding-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: 35px;
+    overflow: hidden;
+    border: 1px solid var(--wedding-border-color, rgba(218, 195, 145, .55));
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 245, 215, .2), transparent 34%),
+        linear-gradient(135deg, #182743, #0b1325 72%);
+    color: #f4e5c3;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform-origin: left center;
+    backface-visibility: hidden;
+}
+
+.wedding-cover.active {
+    opacity: 1;
+    visibility: visible;
+    animation: weddingCoverReveal 1s ease-out both;
+}
+
+.wedding-cover.closing {
+    animation: weddingCoverTurn .95s cubic-bezier(.25, .72, .22, 1) both;
+}
+
+.wedding-cover::after {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(240, 219, 174, .35);
+}
+
+.wedding-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, .34),
+        rgba(255, 244, 209, .12) 12%,
+        transparent 34%
+    );
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wedding-cover.closing::before {
+    animation: weddingCoverShadow .95s ease-in-out both;
+}
+
+.wedding-cover-kicker {
+    color: #d9c18f;
+    font-size: 9px;
+    letter-spacing: 5px;
+}
+
+.wedding-cover h2 {
+    margin-top: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 7vw, 76px);
+    font-weight: 400;
+    line-height: .9;
+}
+
+.wedding-cover h2 span {
+    display: block;
+    margin: 14px 0;
+    color: #e5cb94;
+    font-size: 26px;
+}
+
+@keyframes weddingCoverReveal {
+    from { opacity: 0; transform: scale(.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes weddingCoverFade {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.04); }
+}
+
+@keyframes weddingCoverTurn {
+    0% {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(0deg);
+        filter: brightness(1);
+    }
+    48% {
+        opacity: 1;
+        filter: brightness(1.18);
+    }
+    100% {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(-178deg);
+        filter: brightness(.72);
+    }
+}
+
+@keyframes weddingCoverShadow {
+    0% { opacity: 0; }
+    45% { opacity: .85; }
+    100% { opacity: 0; }
+}
+
+.wedding-card.is-turning .wedding-card-art,
+.wedding-card.is-turning .wedding-card-details {
+    animation: weddingPageTurn .9s .25s ease-out both;
+    transform-origin: left center;
+}
+
+@keyframes weddingPageTurn {
+    from {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(12deg) translateX(10px);
+        filter: brightness(.72);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(0deg) translateX(0);
+        filter: brightness(1);
+    }
+}
+
+.wedding-card.is-opening .wedding-card-art,
+.wedding-card.is-opening .wedding-card-details {
+    animation: weddingPageReveal .9s .65s ease-out both;
+}
+
+.wedding-card.is-opening .wedding-card-art {
+    animation-delay: .75s;
+}
+
+.wedding-card.is-opening .wedding-card-details {
+    animation-delay: .95s;
+}
+
+@keyframes weddingCardReveal {
+    from { opacity: 0; transform: translateY(70px) scale(.82) rotateX(12deg); }
+    to { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+}
+
+@keyframes weddingPageReveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wedding-card-image {
+    display: block;
+    align-self: start;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.wedding-card-art {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    background: #eee4d4;
+}
+
+.wedding-card-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 82px;
+    padding: 18px;
+    color: #6f5940;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.4vw, 28px);
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.wedding-card-slogan {
+    margin-top: 8px;
+    color: #8d7456;
+    font-family: 'Manrope', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.wedding-continue {
+    position: relative;
+    z-index: 1;
+    display: none;
+    width: min(760px, calc(100% - 30px));
+    margin: 34px auto 0;
+    padding: 18px 22px;
+    border: 1px solid rgba(227, 201, 145, .42);
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(11, 20, 40, .82);
+    color: #f3e2bd;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .28);
+}
+
+.wedding-continue::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 240, 195, .28) 48%,
+        transparent 76%
+    );
+    transform: translateX(-120%);
+    animation: weddingGoldSweep 3.8s ease-in-out infinite;
+}
+
+.wedding-continue span {
+    position: relative;
+    z-index: 1;
+}
+
+.wedding-continue.active {
+    display: block;
+    animation: weddingContinueReveal .7s ease-out both;
+}
+
+.wedding-continue:hover,
+.wedding-continue:focus-visible {
+    border-color: rgba(255, 235, 185, .75);
+    box-shadow: 0 0 24px rgba(229, 203, 148, .18);
+}
+
+@keyframes weddingGoldSweep {
+    0%, 24% { transform: translateX(-120%); }
+    70%, 100% { transform: translateX(120%); }
+}
+
+@keyframes weddingContinueReveal {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wedding-countdown {
+    display: none;
+    margin-top: 14px;
+    color: #9aa7bc;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.wedding-countdown.active {
+    display: block;
+    animation: weddingContinueReveal .7s .15s ease-out both;
+}
+
+.wedding-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: rgba(7, 12, 24, 0);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.wedding-transition.active {
+    visibility: visible;
+    animation: weddingTransitionFade 1.7s ease-in-out both;
+}
+
+.wedding-transition.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -12vh;
+    width: min(86vw, 760px);
+    height: 18vh;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 245, 211, .42),
+        rgba(174, 207, 255, .18) 42%,
+        transparent 72%
+    );
+    filter: blur(18px);
+    transform: translateX(-50%) scale(.45);
+    animation: weddingScrollGlow 2.1s ease-in-out both;
+}
+
+.wedding-transition-star {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff5d8;
+    box-shadow:
+        0 0 10px #fff5d8,
+        0 0 34px #e4c98f,
+        0 0 80px rgba(188, 215, 255, .72);
+    opacity: 0;
+}
+
+.wedding-transition.active .wedding-transition-star {
+    animation: weddingTransitionStar 1.7s ease-in-out both;
+}
+
+.wedding-transition-spark {
+    --spark-x: 50%;
+    --spark-y: 50%;
+    position: absolute;
+    left: var(--spark-x);
+    top: var(--spark-y);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff4cf;
+    box-shadow: 0 0 12px #e4c98f;
+    opacity: 0;
+}
+
+.wedding-transition.active .wedding-transition-spark {
+    animation: weddingSparkFly 1.55s var(--spark-delay) ease-out both;
+}
+
+.wedding-transition-spark:nth-of-type(2) { --spark-x: 8%; --spark-y: 24%; --spark-delay: .1s; }
+.wedding-transition-spark:nth-of-type(3) { --spark-x: 18%; --spark-y: 74%; --spark-delay: .24s; }
+.wedding-transition-spark:nth-of-type(4) { --spark-x: 32%; --spark-y: 12%; --spark-delay: .18s; }
+.wedding-transition-spark:nth-of-type(5) { --spark-x: 66%; --spark-y: 18%; --spark-delay: .28s; }
+.wedding-transition-spark:nth-of-type(6) { --spark-x: 88%; --spark-y: 34%; --spark-delay: .08s; }
+.wedding-transition-spark:nth-of-type(7) { --spark-x: 78%; --spark-y: 82%; --spark-delay: .31s; }
+.wedding-transition-spark:nth-of-type(8) { --spark-x: 48%; --spark-y: 90%; --spark-delay: .16s; }
+.wedding-transition-spark:nth-of-type(9) { --spark-x: 92%; --spark-y: 68%; --spark-delay: .22s; }
+
+@keyframes weddingSparkFly {
+    0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+    25% { opacity: 1; }
+    100% {
+        opacity: 0;
+        left: 50vw;
+        top: 50vh;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes weddingTransitionFade {
+    0% { background: rgba(7, 12, 24, 0); }
+    42%, 68% { background: rgba(7, 12, 24, .78); }
+    100% { background: rgba(7, 12, 24, 0); }
+}
+
+@keyframes weddingScrollGlow {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 14vh) scale(.45);
+    }
+    45% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -94vh) scale(1.35);
+    }
+}
+
+@keyframes weddingTransitionStar {
+    0% { opacity: 0; transform: scale(.2); }
+    38% { opacity: 1; transform: scale(1.2); }
+    65% { opacity: 1; transform: scale(9); }
+    100% { opacity: 0; transform: scale(22); }
+}
+
+.wedding-card-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(30px, 6vw, 64px);
+    background:
+        linear-gradient(rgba(246, 239, 227, .94), rgba(246, 239, 227, .94)),
+        radial-gradient(circle at 20% 20%, #d7bd91, transparent 45%);
+}
+
+.wedding-card-kicker {
+    color: #9b7a49;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.wedding-card-details h2 {
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 500;
+    line-height: .9;
+}
+
+.wedding-card-details h2 span {
+    display: block;
+    margin: 12px 0;
+    color: #b28b54;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.wedding-card-message,
+.wedding-card-date,
+.wedding-card-time,
+.wedding-card-venue {
+    color: #645443;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.wedding-card-message {
+    margin-top: 26px;
+    white-space: pre-line;
+}
+
+.wedding-card-meta {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(110, 84, 54, .22);
+}
+
+.wedding-card-meta strong {
+    display: block;
+    color: #9b7a49;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.wedding-card-guest {
+    margin-top: 28px;
+    color: #7f684c;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.wedding-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 7, 15, .94);
+    backdrop-filter: blur(14px);
+}
+
+.wedding-dialog.active { display: flex; }
+
+.wedding-dialog.closing {
+    animation: weddingDialogFade .45s ease-in both;
+}
+
+@keyframes weddingDialogFade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.wedding-form {
+    width: min(440px, 100%);
+    padding: 38px;
+    border: 1px solid rgba(211, 188, 143, .38);
+    border-radius: 16px;
+    background: #0c1528;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+    text-align: center;
+}
+
+.wedding-form h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+}
+
+.wedding-form p {
+    margin-top: 10px;
+    color: #929eb5;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.wedding-form label {
+    display: block;
+    margin-top: 24px;
+    color: #c5ae83;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: left;
+}
+
+.wedding-form input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 14px;
+    border: 1px solid rgba(211, 188, 143, .35);
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, .04);
+    color: #f5ead2;
+    font: inherit;
+}
+
+.wedding-form input:focus {
+    border-color: #d8c49a;
+    box-shadow: 0 0 0 3px rgba(216, 196, 154, .12);
+}
+
+.wedding-form button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 18px;
+    border: 1px solid #b9a77f;
+    background: #b9a77f;
+    color: #070c18;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.wedding-form button:hover { background: #d8c49a; }
+
+.wedding-section.final-moment-ready .wedding-star {
+    animation: finalStarArrival 1.2s 1.15s ease-out both;
+}
+
+.wedding-section.final-moment-ready::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff4cf;
+    box-shadow:
+        0 0 22px #fff4cf,
+        0 0 70px rgba(226, 202, 148, .72),
+        0 0 130px rgba(169, 205, 255, .42);
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    animation: finalMomentLight .95s ease-out both;
+}
+
+.final-moment-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.final-moment-star {
+    --star-x: 50%;
+    --star-y: 50%;
+    position: absolute;
+    left: var(--star-x);
+    top: var(--star-y);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff4cf;
+    box-shadow: 0 0 10px #fff4cf, 0 0 24px rgba(204, 221, 255, .8);
+    opacity: 0;
+}
+
+.wedding-section.final-moment-ready .final-moment-star {
+    animation: finalMomentStarConverge 1.35s var(--star-delay) ease-in-out both;
+}
+
+.final-moment-star:nth-child(1) { --star-x: 10%; --star-y: 18%; --star-delay: .05s; }
+.final-moment-star:nth-child(2) { --star-x: 28%; --star-y: 10%; --star-delay: .18s; }
+.final-moment-star:nth-child(3) { --star-x: 72%; --star-y: 14%; --star-delay: .27s; }
+.final-moment-star:nth-child(4) { --star-x: 90%; --star-y: 28%; --star-delay: .12s; }
+.final-moment-star:nth-child(5) { --star-x: 15%; --star-y: 76%; --star-delay: .32s; }
+.final-moment-star:nth-child(6) { --star-x: 32%; --star-y: 90%; --star-delay: .22s; }
+.final-moment-star:nth-child(7) { --star-x: 70%; --star-y: 88%; --star-delay: .38s; }
+.final-moment-star:nth-child(8) { --star-x: 92%; --star-y: 72%; --star-delay: .16s; }
+
+@keyframes finalMomentStarConverge {
+    0% { opacity: 0; transform: translate(0, 0) scale(.35); }
+    28% { opacity: .9; transform: translate(0, 0) scale(1); }
+    100% {
+        opacity: 0;
+        left: 50%;
+        top: 50%;
+        transform: scale(.15);
+    }
+}
+
+@keyframes finalStarArrival {
+    0% { opacity: 0; transform: scale(.35); filter: brightness(.4); }
+    55% { opacity: 1; transform: scale(1.28); filter: brightness(1.7); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes finalMomentLight {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+    45% { opacity: .9; transform: translate(-50%, -50%) scale(4); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(12); }
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #64718b;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .map-wrapper {
+        min-height: 850px;
+    }
+
+    .modal-content {
+        flex-direction: column;
+        gap: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding-top: 35px;
+    }
+
+    .modal-image {
+        max-width: 90%;
+        max-height: 45vh;
+    }
+
+    .modal-info {
+        text-align: center;
+        padding-bottom: 25px;
+    }
+
+    .modal-info h2 { font-size: 34px; }
+
+    .modal-nav { justify-content: center; }
+    .close { z-index: 5; }
+
+    .wedding-section { padding: 80px 15px; }
+    .wedding-cover {
+        padding: 28px 18px;
+    }
+    .wedding-cover h2 {
+        font-size: clamp(38px, 14vw, 58px);
+    }
+    .wedding-card {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+    .wedding-card-image {
+        align-self: start;
+        height: auto;
+    }
+    .wedding-card-details {
+        padding: 32px 26px 38px;
+        text-align: center;
+    }
+    .wedding-card-details h2 { font-size: 46px; }
+    .wedding-continue {
+        width: calc(100% - 20px);
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .extra-exhibition-content {
+        flex-direction: column;
+        gap: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 35px 0 20px;
+    }
+
+    .extra-exhibition-image {
+        max-width: 90%;
+        max-height: 45vh;
+    }
+
+    .extra-exhibition-info {
+        text-align: center;
+        padding: 0 12px 10px;
+    }
+
+    .extra-exhibition-info h2 { font-size: 34px; }
+
+    .extra-exhibition-modal.image-preview .extra-exhibition-content {
+        padding: 0;
+        overflow: visible;
+    }
+    .extra-exhibition-modal.image-preview .extra-exhibition-image {
+        max-width: calc(100vw - 40px);
+        max-height: calc(100vh - 80px);
+    }
+}
+
+
+.player-avatar {
+    width: 118px;
+    height: 142px;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+    margin: 0 auto 18px;
+    border: 1px solid rgba(197,174,131,.55);
+    background: #172746;
+}
+.player-card .player-symbol { margin-bottom: 10px; }
+.player-card h3 { margin-top: 4px; }
+.player-card p { line-height: 1.8; }
+
+/* PHOTOBOOTH PROJECTS */
+
+.photobooth-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: 95px 6% 85px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(44, 72, 119, .18), transparent 70%),
+        #090f20;
+    color: #26384f;
+}
+
+.photobooth-section::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 18px;
+    border-radius: 20px;
+    background: linear-gradient(
+        180deg,
+        #101c33 0%,
+        #e7f2fb 20%,
+        #c8def3 42%,
+        #f3d9e7 60%,
+        #e0efe2 80%,
+        #e7f1f8 100%
+    );
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 1.8s ease;
+}
+
+.photobooth-section.pb-motion-ready::before { opacity: 0; }
+.photobooth-section.pb-background-visible::before { opacity: 1; }
+
+.photobooth-section::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 18px;
+    border: 1px solid rgba(29, 57, 91, .36);
+    border-radius: 20px;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .48),
+        0 0 28px rgba(18, 44, 75, .14);
+    background:
+        radial-gradient(circle at 14px 14px, rgba(24, 53, 86, .8) 1.5px, transparent 2.5px),
+        radial-gradient(circle at calc(100% - 14px) 14px, rgba(24, 53, 86, .8) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 14px calc(100% - 14px), rgba(24, 53, 86, .8) 1.5px, transparent 2.5px),
+        radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(24, 53, 86, .8) 1.5px, transparent 2.5px);
+    pointer-events: none;
+}
+
+.photobooth-sparkles {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.photobooth-sparkle {
+    position: absolute;
+    display: block;
+    width: 11px;
+    height: 11px;
+    background: #fff;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, .95));
+    opacity: .2;
+    animation: photoboothSparkle 3.4s ease-in-out infinite;
+}
+
+.photobooth-sparkle:nth-child(1) { top: 9%; left: 10%; animation-delay: -.8s; }
+.photobooth-sparkle:nth-child(2) { top: 17%; left: 77%; width: 8px; height: 8px; animation-delay: -2.1s; }
+.photobooth-sparkle:nth-child(3) { top: 31%; left: 24%; animation-delay: -1.6s; }
+.photobooth-sparkle:nth-child(4) { top: 38%; left: 91%; width: 9px; height: 9px; animation-delay: -.3s; }
+.photobooth-sparkle:nth-child(5) { top: 52%; left: 7%; width: 8px; height: 8px; animation-delay: -2.6s; }
+.photobooth-sparkle:nth-child(6) { top: 60%; left: 83%; animation-delay: -1.2s; }
+.photobooth-sparkle:nth-child(7) { top: 72%; left: 17%; width: 9px; height: 9px; animation-delay: -2.3s; }
+.photobooth-sparkle:nth-child(8) { top: 78%; left: 72%; animation-delay: -.6s; }
+.photobooth-sparkle:nth-child(9) { top: 89%; left: 36%; width: 8px; height: 8px; animation-delay: -1.9s; }
+.photobooth-sparkle:nth-child(10) { top: 25%; left: 53%; width: 7px; height: 7px; animation-delay: -2.8s; }
+
+.photobooth-sparkle-small {
+    width: 6px;
+    height: 6px;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9));
+    animation-duration: 2.8s;
+}
+
+.photobooth-sparkle-small:nth-child(17) { top: 13%; left: 42%; animation-delay: -.4s; }
+.photobooth-sparkle-small:nth-child(18) { top: 27%; left: 9%; animation-delay: -1.7s; }
+.photobooth-sparkle-small:nth-child(19) { top: 42%; left: 65%; animation-delay: -2.3s; }
+.photobooth-sparkle-small:nth-child(20) { top: 64%; left: 28%; animation-delay: -.9s; }
+.photobooth-sparkle-small:nth-child(21) { top: 86%; left: 88%; animation-delay: -2.5s; }
+.photobooth-sparkle-small:nth-child(22) { top: 22%; left: 34%; animation-delay: -1.2s; }
+.photobooth-sparkle-small:nth-child(23) { top: 55%; left: 52%; animation-delay: -2s; }
+.photobooth-sparkle-small:nth-child(24) { top: 61%; left: 92%; animation-delay: -.6s; }
+.photobooth-sparkle-small:nth-child(25) { top: 73%; left: 39%; animation-delay: -1.8s; }
+.photobooth-sparkle-small:nth-child(26) { top: 81%; left: 7%; animation-delay: -.3s; }
+.photobooth-sparkle-small:nth-child(27) { top: 92%; left: 59%; animation-delay: -2.7s; }
+.photobooth-sparkle-small:nth-child(28) { top: 96%; left: 80%; animation-delay: -1.4s; }
+
+.photobooth-sparkle-blue {
+    background: #19385a;
+    filter:
+        drop-shadow(0 0 5px rgba(31, 67, 106, .9))
+        drop-shadow(0 0 12px rgba(57, 98, 144, .56));
+}
+
+.photobooth-sparkle-blue:nth-child(11) { top: 35%; left: 9%; animation-delay: -.5s; }
+.photobooth-sparkle-blue:nth-child(12) { top: 44%; left: 88%; width: 9px; height: 9px; animation-delay: -1.8s; }
+.photobooth-sparkle-blue:nth-child(13) { top: 50%; left: 18%; width: 8px; height: 8px; animation-delay: -2.5s; }
+.photobooth-sparkle-blue:nth-child(14) { top: 67%; left: 93%; animation-delay: -1.1s; }
+.photobooth-sparkle-blue:nth-child(15) { top: 82%; left: 51%; width: 9px; height: 9px; animation-delay: -2.2s; }
+.photobooth-sparkle-blue:nth-child(16) { top: 93%; left: 16%; width: 8px; height: 8px; animation-delay: -.9s; }
+
+@keyframes photoboothSparkle {
+    0%, 100% { opacity: .16; transform: scale(.45) rotate(0deg); }
+    50% { opacity: .95; transform: scale(1.2) rotate(45deg); }
+}
+
+.photobooth-section > .photo-heading-with-chibi,
+.photobooth-section > .photobooth-layout,
+.photobooth-section > .photobooth-info {
+    position: relative;
+    z-index: 2;
+}
+
+.photo-heading-with-chibi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(4px, 1.2vw, 16px);
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 65px;
+}
+
+.photo-heading-art {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: clamp(64px, 9vw, 100px);
+    height: clamp(112px, 16vw, 175px);
+    animation: photoboothHeadingFloat 5s ease-in-out infinite;
+}
+
+.photo-heading-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 10% -18%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(215, 195, 255, .55),
+        rgba(248, 202, 225, .3) 44%,
+        transparent 72%
+    );
+    filter: blur(20px);
+    opacity: .7;
+    pointer-events: none;
+    animation: photoboothHeadingGlow 4s ease-in-out infinite alternate;
+}
+
+.photo-heading-art-left { animation-delay: -1.3s; }
+.photo-heading-art-right { animation-delay: -3.2s; }
+.photo-heading-art-left::before { animation-delay: -1s; }
+.photo-heading-art-right::before { animation-delay: -2.8s; }
+
+@keyframes photoboothHeadingFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes photoboothHeadingGlow {
+    from {
+        opacity: .48;
+        transform: scale(.92);
+    }
+    to {
+        opacity: .9;
+        transform: scale(1.08);
+    }
+}
+
+.photobooth-heading {
+    position: relative;
+    isolation: isolate;
+    flex: 0 1 600px;
+    min-width: 0;
+    text-align: center;
+    margin: 0;
+}
+
+.photobooth-heading::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -28% -12%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, .2),
+        rgba(255, 255, 255, .08) 48%,
+        transparent 74%
+    );
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+.photo-eyebrow {
+    display: block;
+    color: #354d69;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.photobooth-heading h2 {
+    color: #1c2d45;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.photo-slogan {
+    color: #354a63;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.heading-chibi {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    filter:
+        drop-shadow(0 0 8px rgba(226, 200, 255, .55))
+        drop-shadow(0 0 20px rgba(248, 202, 225, .3));
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.chibi-left { transform: rotate(-5deg); }
+.chibi-right { transform: rotate(5deg); }
+
+.photobooth-layout {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(32px, 6vw, 65px);
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.fourcut-group {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(18px, 3vw, 35px);
+    padding: 25px 5px;
+}
+
+.fourcut-group::before,
+.sixcut-group::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 5% -12%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, .48),
+        rgba(248, 250, 255, .28) 42%,
+        rgba(255, 255, 255, .08) 66%,
+        transparent 80%
+    );
+    filter: blur(36px);
+    opacity: .8;
+    pointer-events: none;
+}
+
+.frame-display {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin: 0;
+    isolation: isolate;
+    animation: photoboothFrameFloat 4.6s ease-in-out infinite;
+}
+
+.frame-display-four:first-child { animation-delay: -1.5s; }
+.frame-display-four:last-of-type { animation-delay: -3s; }
+.frame-display-six { animation-delay: -2.25s; }
+
+@keyframes photoboothFrameFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.frame-display::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 10% -24% -6%;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            ellipse at 50% 68%,
+            rgba(255, 255, 255, .98) 0%,
+            rgba(239, 246, 255, .88) 30%,
+            rgba(87, 119, 157, .42) 56%,
+            rgba(18, 39, 66, .3) 76%,
+            transparent 100%
+        ),
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(255, 255, 255, .52),
+            transparent 68%
+        );
+    filter: blur(30px);
+    opacity: 1;
+    pointer-events: none;
+}
+
+.preview-frame {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: auto;
+    height: min(calc(65vh + 10px), 510px);
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .2));
+    transition: transform .4s ease, filter .4s ease, opacity .7s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.photobooth-section:not(.invitation-received) .frame-display {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .12);
+}
+
+.photobooth-section:not(.invitation-received) .preview-frame {
+    opacity: 0 !important;
+}
+
+.frame-four { transform-origin: center; }
+
+.frame-display-four:first-child .frame-four { transform: rotate(-7deg); }
+.frame-display-four:last-of-type .frame-four { transform: rotate(7deg); }
+
+.frame-display-four:first-child:hover .frame-four {
+    transform: rotate(-4deg) translateY(-7px);
+}
+
+.frame-display-four:last-of-type:hover .frame-four {
+    transform: rotate(4deg) translateY(-7px);
+}
+
+.sixcut-group {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 82px 0;
+}
+
+.photobooth-chibi-slot {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: clamp(76px, calc(5vw + 8px), 86px);
+    color: rgba(235, 222, 255, .82);
+    font-size: 8px;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.fourcut-chibi-left,
+.sixcut-chibi-top {
+    width: clamp(100px, calc(6vw + 18px), 112px);
+}
+
+.photobooth-chibi-slot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center;
+    animation: photoboothChibiFloat 3.8s ease-in-out infinite;
+}
+
+.fourcut-chibi-right img { animation-delay: -1.1s; }
+.sixcut-chibi-top img { animation-delay: -2.2s; }
+.sixcut-chibi-bottom img { animation-delay: -3.1s; }
+
+@keyframes photoboothChibiFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.fourcut-chibi-left {
+    top: 50%;
+    left: -8px;
+    transform: translateY(-50%);
+}
+
+.fourcut-chibi-right {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+.sixcut-chibi-top {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sixcut-chibi-bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.photobooth-info {
+    margin-top: 65px;
+    color: #26384f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2.3;
+    text-align: center;
+}
+
+.photobooth-info p { margin: 0; }
+
+.photobooth-info a {
+    color: #1f314a;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(47, 61, 84, .42);
+    padding-bottom: 3px;
+    transition: color .3s ease, border-color .3s ease;
+}
+
+.photobooth-info a:hover {
+    color: #563a60;
+    border-color: #563a60;
+}
+
+.photobooth-section.pb-motion-ready .preview-frame {
+    opacity: 0;
+}
+
+.photobooth-section.pb-motion-ready .preview-frame.is-visible {
+    opacity: 1;
+}
+
+@media (max-width: 1100px) {
+    .photobooth-section { padding: 85px 5% 70px; }
+    .photobooth-layout { grid-template-columns: 1fr; gap: 32px; }
+    .fourcut-group { gap: 18px; }
+    .sixcut-group { padding: 78px 0; }
+    .photobooth-chibi-slot { width: 76px; }
+    .fourcut-chibi-left,
+    .sixcut-chibi-top { width: 92px; }
+}
+
+@media (max-width: 700px) {
+    .photobooth-layout { grid-template-columns: 1fr; gap: 42px; }
+}
+
+@media (max-width: 600px) {
+    .photobooth-section { padding: 65px 15px; }
+    .photobooth-section::before,
+    .photobooth-section::after { inset: 10px; border-radius: 16px; }
+    .photobooth-sparkle:nth-child(n+8) { display: none; }
+    .photobooth-sparkle-blue:nth-child(n+11):nth-child(-n+13) { display: block; }
+    .photobooth-sparkle-small:nth-child(n+17):nth-child(-n+21) { display: block; }
+    .photo-heading-with-chibi { gap: 3px; margin-bottom: 55px; }
+    .photo-heading-art { width: 14vw; max-width: 54px; height: 104px; }
+    .photo-eyebrow { font-size: 9px; letter-spacing: 2px; }
+    .photo-heading-with-chibi .photobooth-heading h2 { font-size: 30px; }
+    .photo-slogan { font-size: 12px; }
+    .fourcut-group { gap: 14px; padding: 88px 5px; }
+    .preview-frame { height: min(calc(56vh + 10px), 380px); }
+    .frame-display-four:first-child .frame-four { transform: rotate(-2deg); }
+    .frame-display-four:last-of-type .frame-four { transform: rotate(2deg); }
+    .frame-display-four:first-child:hover .frame-four { transform: rotate(-1deg) translateY(-5px); }
+    .frame-display-four:last-of-type:hover .frame-four { transform: rotate(1deg) translateY(-5px); }
+    .fourcut-chibi-left {
+        top: 0;
+        left: 34%;
+        transform: translateX(-50%);
+    }
+    .fourcut-chibi-right {
+        top: auto;
+        right: auto;
+        bottom: 0;
+        left: 66%;
+        transform: translateX(-50%);
+    }
+    .sixcut-group { padding: 76px 0; }
+    .photobooth-chibi-slot { width: 72px; font-size: 7px; }
+    .fourcut-chibi-left,
+    .sixcut-chibi-top { width: 94px; }
+    .photobooth-info { margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .photobooth-sparkle { animation: none; opacity: .55; }
+    .preview-frame,
+    .frame-display,
+    .photo-heading-art,
+    .photo-heading-art::before,
+    .heading-chibi,
+    .photobooth-chibi-slot img,
+    .photobooth-info a {
+        transition: none;
+        animation: none;
+    }
+    .frame-display-four .frame-four { transform: none; }
+}
+
+.timeline-player {
+    align-items: flex-start;
+}
+.timeline-track {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 10px;
+}
+.year-node {
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
+    text-align: center;
+    background: rgba(23,38,63,.7);
+    border: 1px solid rgba(151,179,219,.18);
+    color: #9aa9c0;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+}
+.year-node img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    background: #172746;
+}
+.year-node .year-card-meta {
+    padding: 9px 5px 11px;
+}
+.year-node span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #e8d5a7;
+}
+.year-node small {
+    display: block;
+    margin-top: 5px;
+    font-size: 8px;
+    line-height: 1.55;
+    color: #9eacc3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.year-node.shared {
+    border-color: #bba477;
+    box-shadow: 0 0 16px rgba(197,174,131,.12);
+    background: rgba(133,108,63,.19);
+}
+.year-node.shared::before {
+    content: "✦";
+    position: absolute;
+    z-index: 3;
+    top: 5px;
+    right: 7px;
+    color: #f0dba9;
+    text-shadow: 0 0 10px #d8bd80;
+}
+.year-node:hover,
+.year-node.active {
+    border-color: #e8d5a7;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 0 22px rgba(135,177,237,.2);
+}
+.year-node.placeholder {
+    visibility: hidden;
+    pointer-events: none;
+}
+.year-detail {
+    background: rgba(17,29,50,.25);
+}
+.year-detail .detail-images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 22px;
+}
+.year-detail .detail-images img {
+    width: 78px;
+    height: 94px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid rgba(197,174,131,.45);
+}
+.year-detail .detail-images img,
+.year-detail .shared-photo-card img {
+    cursor: zoom-in;
+}
+.year-detail .detail-images img:focus-visible,
+.year-detail .shared-photo-card img:focus-visible {
+    outline: 2px solid #e8d5a7;
+    outline-offset: 3px;
+}
+.journey-section {
+    padding-top: 95px;
+    padding-bottom: 95px;
+}
+.journey-heading h2 { color: #e8edf7; }
+.journey-heading p { line-height: 1.9; }
+
+@media(max-width:900px) {
+    .timeline-track { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+    .nav { gap: 15px; }
+    .nav a { font-size: 8px; letter-spacing: 1px; }
+    .timeline-player { flex-direction: column; align-items: stretch; }
+    .timeline-track { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    .year-node span { font-size: 17px; }
+    .year-node small { font-size: 7px; }
+    .player-avatar { width: 100px; height: 120px; }
+}
+
+/* ===== TWO JOURNEYS ===== */
+
+.journey-section {
+    padding: 110px 6%;
+    background:
+        radial-gradient(ellipse at 50% 40%,
+        rgba(42,67,108,.22),
+        transparent 70%);
+}
+
+.journey-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.journey-heading span {
+    color: #c5ae83;
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+.journey-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px,6vw,65px);
+    font-weight: 400;
+    margin-top: 20px;
+}
+
+.journey-heading p {
+    color: #8d9bb3;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.player-profile {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 25px;
+    max-width: 850px;
+    margin: 0 auto 90px;
+}
+
+.player-card {
+    text-align: center;
+    padding: 35px 15px;
+    border: 1px solid rgba(161,187,231,.18);
+    background: rgba(17,29,50,.45);
+    transition: .4s;
+}
+
+.player-card:hover {
+    border-color: #c5ae83;
+    transform: translateY(-5px);
+}
+
+.player-symbol {
+    font-size: 28px;
+    color: #d6c394;
+    margin-bottom: 15px;
+}
+
+.player-card h3 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 35px;
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+
+.player-card p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9eacc3;
+    margin-top: 10px;
+}
+
+.player-card span {
+    display: block;
+    color: #c5ae83;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.journey-timeline {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+.timeline-player {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.timeline-name {
+    width: 85px;
+    flex-shrink: 0;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+}
+
+.chovy-name { color: #a9cfff; }
+.doran-name { color: #e2c994; }
+
+.timeline-track {
+    display: grid;
+    grid-template-columns: repeat(9,minmax(0,1fr));
+    gap: 8px;
+    flex: 1;
+}
+
+.year-node {
+    min-width: 0;
+    background: rgba(23,38,63,.7);
+    border: 1px solid rgba(151,179,219,.18);
+    color: #9aa9c0;
+    padding: 15px 3px;
+    cursor: pointer;
+    transition: .35s;
+    position: relative;
+}
+
+.year-node span {
+    display: block;
+    font-size: 11px;
+}
+
+.year-node small {
+    display: block;
+    margin-top: 7px;
+    font-size: 8px;
+    opacity: .65;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.year-node.shared {
+    border-color: #bba477;
+    color: #f0dba9;
+    background: rgba(133,108,63,.19);
+}
+
+.year-node.shared::before {
+    content: "✦";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e7d3a3;
+}
+
+.year-node:hover,
+.year-node.active {
+    border-color: #fff;
+    color: white;
+    background: rgba(108,145,200,.25);
+    box-shadow: 0 0 22px rgba(135,177,237,.2);
+}
+
+.shared-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 55px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aab7cb;
+    text-align: center;
+}
+
+.legend-star {
+    color: #e6cd94;
+    font-size: 20px;
+}
+
+.shared-year-gallery {
+    display: none;
+    max-width: 820px;
+    margin: 22px auto 0;
+    padding: clamp(13px, 2.5vw, 20px);
+    border: 1px solid rgba(161,187,231,.14);
+    border-radius: 18px;
+    background: rgba(6,12,24,.48);
+    scroll-margin-top: 90px;
+}
+.shared-year-gallery.active {
+    display: block;
+    animation: shared-gallery-in .35s ease both;
+}
+@keyframes shared-gallery-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.shared-year-gallery h3 {
+    margin-bottom: 0;
+    color: #e8d5a7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    text-align: center;
+}
+.shared-year-heading { margin: 0 0 18px; text-align: center; }
+.shared-id-row,
+.shared-memory-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.shared-memory-row { margin-top: 16px; }
+.shared-photo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid rgba(161,187,231,.2);
+    border-radius: 16px;
+    background: linear-gradient(155deg, rgba(27,44,71,.58), rgba(9,16,30,.76));
+    box-shadow: 0 8px 22px rgba(0,0,0,.16);
+    transition: border-color .25s ease, transform .25s ease;
+}
+.shared-photo-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(226,201,148,.42);
+}
+.shared-photo-card .photo-label {
+    display: block;
+    margin: 2px 0 10px;
+    color: #a9bad4;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+.shared-photo-card img {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+    border: 1px solid rgba(197,174,131,.2);
+    border-radius: 10px;
+    background: #101b2c;
+    object-fit: cover;
+}
+.shared-id-row .shared-photo-card img {
+    max-width: 180px;
+    aspect-ratio: 4 / 5;
+    object-position: center 22%;
+}
+.shared-memory-row .shared-photo-card img {
+    max-width: 280px;
+    aspect-ratio: 16 / 10;
+    object-position: center;
+}
+.shared-photo-card > p {
+    margin-top: 8px;
+    color: #e8d5a7;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    text-align: center;
+}
+.shared-memory-caption {
+    width: 100%;
+    margin-top: 12px;
+    text-align: center;
+}
+.shared-memory-caption[hidden] { display: none; }
+.shared-memory-caption strong {
+    display: block;
+    color: #e8d5a7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+.shared-memory-caption span {
+    display: block;
+    margin-top: 5px;
+    color: #a9bad4;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+@media(max-width:600px) {
+    .shared-id-row,
+    .shared-memory-row { gap: 9px; }
+    .shared-photo-card { padding: 8px; border-radius: 13px; }
+    .shared-memory-row { grid-template-columns: 1fr; }
+    .shared-id-row .shared-photo-card img { max-width: 165px; }
+    .shared-memory-row .shared-photo-card img { max-width: 320px; }
+}
+
+.year-detail {
+    max-width: 700px;
+    margin: 45px auto 0;
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(180,198,226,.2);
+    border-bottom: 1px solid rgba(180,198,226,.2);
+}
+
+.year-detail p {
+    color: #c5ae83;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.year-detail h3 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.year-detail span {
+    color: #9eacc3;
+    font-size: 11px;
+    line-height: 2;
+}
+
+@media(max-width:700px) {
+    .journey-section { padding: 80px 15px; }
+
+    .player-profile { gap: 10px; }
+
+    .player-card { padding: 25px 5px; }
+
+    .timeline-player {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .timeline-name { width: auto; }
+
+    .timeline-track { gap: 3px; }
+
+    .year-node { padding: 12px 1px; }
+
+    .year-node span { font-size: 9px; }
+    .year-node small { font-size: 7px; }
+}
+
+.journey-timeline .timeline-track {
+    gap: 10px;
+}
+.journey-timeline .year-node {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border-color: rgba(151,179,219,.24);
+    background: linear-gradient(160deg, rgba(28,46,75,.9), rgba(11,19,35,.96));
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+.journey-timeline .year-node img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 13px;
+    transition: transform .35s ease, filter .35s ease;
+}
+.journey-timeline .year-node .year-card-meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 68px;
+    padding: 9px 6px 10px;
+}
+.journey-timeline .year-node .year-card-meta > span {
+    color: #e8d5a7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.1;
+}
+.journey-timeline .year-node .year-card-meta > small {
+    min-height: 2.8em;
+    margin-top: 5px;
+    color: #aab8ce;
+    font-size: 8px;
+    line-height: 1.4;
+    opacity: .9;
+    overflow-wrap: anywhere;
+}
+.journey-timeline .year-node.shared {
+    border-color: rgba(226,201,148,.65);
+    background: linear-gradient(160deg, rgba(84,69,43,.62), rgba(20,25,37,.96));
+}
+.journey-timeline .year-node.shared::before {
+    top: 8px;
+    right: 9px;
+    left: auto;
+    z-index: 2;
+    transform: none;
+    color: #f0dba9;
+    text-shadow: 0 0 10px rgba(216,189,128,.8);
+}
+.journey-timeline .year-node:hover,
+.journey-timeline .year-node.active {
+    transform: translateY(-4px);
+    border-color: #e8d5a7;
+    box-shadow: 0 12px 26px rgba(80,125,190,.25);
+}
+.journey-timeline .year-node:hover img,
+.journey-timeline .year-node.active img {
+    transform: scale(1.025);
+}
+@media(max-width:700px) {
+    .journey-timeline .timeline-track { gap: 8px; }
+    .journey-timeline .year-node { border-radius: 11px; }
+    .journey-timeline .year-node img {
+        aspect-ratio: 4 / 5;
+        border-radius: 10px;
+    }
+    .journey-timeline .year-node .year-card-meta {
+        min-height: 62px;
+        padding: 8px 4px;
+    }
+    .journey-timeline .year-node .year-card-meta > span { font-size: 17px; }
+    .journey-timeline .year-node .year-card-meta > small { font-size: 7px; }
+}
+@media(max-width:900px) {
+    .journey-timeline .timeline-track {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+@media(max-width:700px) {
+    .journey-timeline .timeline-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* PLAYER ARCHIVE — EXPANDED PLAYER PROFILES */
+.player-profile {
+    max-width: 920px;
+    align-items: stretch;
+    gap: 24px;
+}
+.player-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px clamp(16px, 2.8vw, 34px) 26px;
+    text-align: center;
+    background: linear-gradient(160deg, rgba(27,45,73,.68), rgba(10,17,32,.82));
+}
+.player-card::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(169,207,255,.16), transparent 70%);
+    pointer-events: none;
+}
+.doran-profile::before {
+    background: radial-gradient(circle, rgba(226,201,148,.16), transparent 70%);
+}
+.profile-topline {
+    position: relative;
+    color: #a9bad4;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    margin-bottom: 22px;
+}
+.doran-profile .profile-topline { color: #d8c49a; }
+.player-avatar {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 3px solid rgba(169,207,255,.55);
+    object-fit: cover;
+    object-position: center 20%;
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: 0 0 28px rgba(120,164,225,.12);
+}
+.doran-profile .player-avatar {
+    border: 3px solid rgba(226,201,148,.6);
+    border-color: rgba(226,201,148,.6);
+    box-shadow: 0 0 28px rgba(197,174,131,.12);
+}
+.player-card .player-symbol { margin-bottom: 5px; }
+.player-card h3 {
+    margin-top: 2px;
+    font-size: 40px;
+    letter-spacing: 5px;
+}
+.player-card .player-romanized {
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aab8ce;
+}
+.player-korean {
+    margin-top: 8px;
+    color: #e8d5a7;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+.profile-divider {
+    width: 52px;
+    height: 1px;
+    margin: 14px auto;
+    background: linear-gradient(90deg, transparent, #c5ae83, transparent);
+}
+.profile-birthday {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: fit-content;
+    min-width: 220px;
+    margin: 0 auto 12px;
+    padding: 8px 14px;
+    border: 1px solid rgba(169,207,255,.2);
+    border-radius: 999px;
+    background: linear-gradient(110deg, rgba(169,207,255,.08), rgba(169,207,255,.02));
+}
+.doran-profile .profile-birthday {
+    border-color: rgba(226,201,148,.24);
+    background: linear-gradient(110deg, rgba(226,201,148,.09), rgba(226,201,148,.02));
+}
+.profile-label {
+    display: block;
+    color: #c5ae83;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+.profile-birthday .profile-label {
+    color: #a9bad4;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+.doran-profile .profile-birthday .profile-label { color: #d8c49a; }
+.profile-birthday strong {
+    color: #edf2fb;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+.profile-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: fit-content;
+    margin: 0 auto 14px;
+}
+.profile-signature .profile-label {
+    color: #9ebde7;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+.profile-signature img {
+    display: block;
+    width: 108px;
+    height: 60px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 2px rgba(169,207,255,.3)) drop-shadow(0 0 5px rgba(120,164,225,.12));
+}
+.chovy-profile .profile-signature img {
+    width: 118px;
+    height: 66px;
+    filter: drop-shadow(0 0 3px rgba(169,207,255,.38)) drop-shadow(0 0 7px rgba(120,164,225,.18));
+}
+.doran-profile .profile-signature .profile-label { color: #e2c994; }
+.doran-profile .profile-signature img {
+    width: 144px;
+    height: 56px;
+    filter: drop-shadow(0 0 2px rgba(232,211,162,.34)) drop-shadow(0 0 5px rgba(197,174,131,.12));
+}
+.profile-achievements {
+    max-width: 330px;
+    margin: 0 auto;
+    text-align: left;
+}
+.profile-achievements ul {
+    list-style: none;
+    margin-top: 13px;
+}
+.profile-achievements li {
+    position: relative;
+    padding: 8px 0 8px 16px;
+    border-bottom: 1px solid rgba(161,187,231,.10);
+    color: #b4bfd1;
+    font-size: 10px;
+    line-height: 1.65;
+}
+.profile-achievements li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    color: #c5ae83;
+    font-size: 8px;
+}
+.profile-achievements li strong {
+    color: #e8d5a7;
+    font-weight: 500;
+}
+.player-card .profile-career {
+    display: block;
+    margin-top: 22px;
+    color: #8190a9;
+    font-size: 8px;
+    letter-spacing: 1.7px;
+}
+/* MIDNIGHT RADIO */
+.midnight-radio {
+    position: fixed;
+    z-index: 9999;
+    bottom: 24px;
+    left: 24px;
+    width: 350px;
+    max-width: calc(100vw - 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    background: rgba(8, 15, 32, 0.92);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(203, 180, 132, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    color: #e4d4b3;
+    transition: all 0.4s ease;
+}
+.midnight-radio.radio-hidden {
+    transform: translateX(-120%);
+    opacity: 0;
+    pointer-events: none;
+}
+.radio-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.radio-indicator {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #7c8ba8;
+}
+.radio-indicator.playing {
+    background: #d4bc8b;
+    box-shadow: 0 0 12px rgba(212, 188, 139, 0.8);
+    animation: radioPulse 1.8s infinite;
+}
+.radio-text {
+    flex: 1;
+    min-width: 0;
+}
+.radio-eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #bba579;
+}
+.radio-song {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #f1e4c7;
+    margin-top: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.radio-year {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #8796b2;
+    margin-top: 4px;
+}
+.radio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.radio-controls button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(211, 188, 143, 0.4);
+    background: rgba(211, 188, 143, 0.08);
+    color: #e5d2ac;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.radio-controls button:hover {
+    background: rgba(211, 188, 143, 0.2);
+    transform: scale(1.08);
+}
+.radio-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #bca77e;
+}
+.radio-volume input {
+    width: 100%;
+    accent-color: #cbb180;
+    cursor: pointer;
+}
+.radio-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #a7b2c6;
+    font-size: 18px;
+    cursor: pointer;
+}
+@keyframes radioPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+#radioAudio { display: none; }
+@media(max-width:700px) {
+    .player-profile { grid-template-columns: 1fr; max-width: 430px; gap: 18px; }
+    .player-card { padding: 28px 24px; }
+    .player-avatar { width: 132px; height: 132px; }
+    .profile-birthday { min-width: 210px; padding: 7px 12px; }
+    .profile-birthday strong { font-size: 19px; }
+    .profile-achievements { max-width: 310px; }
+}
+@media (max-width: 600px) {
+    .midnight-radio {
+        left: 12px;
+        bottom: 12px;
+        width: 300px;
+        padding: 14px 16px;
+    }
+    .radio-song { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wedding-section.final-moment-ready .wedding-star,
+    .wedding-section.final-moment-ready::after,
+    .wedding-section.final-moment-ready .final-moment-star,
+    .wedding-card.is-opening .wedding-card-art,
+    .wedding-card.is-opening .wedding-card-details,
+    .wedding-cover.active,
+    .wedding-cover.closing,
+    .wedding-card.is-turning .wedding-card-art,
+    .wedding-card.is-turning .wedding-card-details,
+    .wedding-continue::before,
+    .wedding-transition.active,
+    .wedding-transition.active .wedding-transition-star,
+    .wedding-transition.active .wedding-transition-spark,
+    .wedding-transition.active::after,
+    .wedding-dialog.closing {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero" id="home">
+    <div class="eyebrow">AN EXHIBITION OF MOMENTS - A CHRONICLE OF CHOVY × DORAN</div>
+    <h1>Between Our<br>Moments</h1>
+    <p>
+        Two Souls, A Myriad of Moments.<br>
+        Hai trái tim. Và muôn vàn khoảnh khắc.
+    </p>
+    <button class="enter"
+    onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">
+        EXPLORE OUR STARLIT MOMENTS MAP
+    </button>
+</section>
+
+<nav class="nav">
+    <a href="#home">Home</a>
+    <a href="#journeys">Our Journeys</a>
+    <a href="#map">Our Starlit Moments</a>
+    <a href="#weddingInvitation">Wedding Invitation</a>
+    <a href="#photobooth">Photobooth</a>
+    <a href="#ending">Final Chapter</a> 
+</nav>
+
+
+<section class="journey-section" id="journeys">
+
+    <div class="journey-heading">
+        <span>THE PATHS WE WALKED</span>
+        <h2>Our Journeys</h2>
+        <p>Những ngày ta bắt đầu, ta bên nhau, ta gặp nhau và cùng nhau...</p>
+    </div>
+
+    <div class="player-profile">
+
+        <article class="player-card chovy-profile">
+            <div class="profile-topline">THE MID LANE · GEN.G</div>
+            <img class="player-avatar" src="file:///C:/Users/HP/Downloads/27a068ac1b87cfced5a3f2c60c647c17d89453906e51024cc3fd440d4f1fc1110_o_st.jpg"
+                 alt="Chovy portrait" onerror="this.style.opacity='.15'">
+            <div class="player-symbol">✦</div>
+            <h3>CHOVY</h3>
+            <p class="player-romanized">JEONG JI-HOON</p>
+            <div class="player-korean" lang="ko">정지훈</div>
+            <div class="profile-divider"></div>
+            <div class="profile-birthday">
+                <span class="profile-label">DATE OF BIRTH</span>
+                <strong>03.03.2001</strong>
+            </div>
+            <div class="profile-signature">
+                <span class="profile-label">CHOVY SIGNATURE</span>
+                <img src="assets/chovy-signature.png" alt="Chovy's signature">
+            </div>
+            <div class="profile-achievements">
+                <span class="profile-label">CAREER HIGHLIGHTS</span>
+                <ul>
+                    <li><strong>6×</strong> LCK Champion</li>
+                    <li><strong>2×</strong> Mid-Season Invitational Champion</li>
+                    <li><strong>2025</strong> Esports World Cup Champion</li>
+                    <li><strong>2022</strong> Asian Games Gold Medal</li>
+                    <li><strong>2026</strong> LCK Season & LCK Cup Champion</li>
+                </ul>
+            </div>
+            <span class="profile-career">PROFESSIONAL CAREER · 2018 — 2026</span>
+        </article>
+
+        <article class="player-card doran-profile">
+            <div class="profile-topline">THE TOP LANE · DPLUS KIA</div>
+            <img class="player-avatar" src="file:///C:/Users/HP/Downloads/396e0c96-485e-4517-9302-f2f660debe25.jpg"
+                 alt="Doran portrait" onerror="this.style.opacity='.15'">
+            <div class="player-symbol">✧</div>
+            <h3>DORAN</h3>
+            <p class="player-romanized">CHOI HYEON-JUN</p>
+            <div class="player-korean" lang="ko">최현준</div>
+            <div class="profile-divider"></div>
+            <div class="profile-birthday">
+                <span class="profile-label">DATE OF BIRTH</span>
+                <strong>22.07.2000</strong>
+            </div>
+            <div class="profile-signature">
+                <span class="profile-label">DORAN SIGNATURE</span>
+                <img src="assets/doran-signature.png" alt="Doran's signature">
+            </div>
+            <div class="profile-achievements">
+                <span class="profile-label">CAREER HIGHLIGHTS</span>
+                <ul>
+                    <li><strong>1×</strong> World Champion · 2025</li>
+                    <li><strong>4×</strong> LCK Champion</li>
+                    <li><strong>2025</strong> KeSPA Cup Champion</li>
+                    <li><strong>2024</strong> LCK Summer Champion · HLE</li>
+                    <li><strong>2022–23</strong> Three PEAT LCK · Gen.G</li>
+                </ul>
+            </div>
+            <span class="profile-career">PROFESSIONAL CAREER · 2019 — 2026</span>
+        </article>
+
+    </div>
+
+    <div class="journey-timeline">
+
+        <div class="timeline-player">
+            <div class="timeline-name chovy-name">CHOVY</div>
+            <div class="timeline-track" id="chovyTrack"></div>
+        </div>
+
+        <div class="timeline-player">
+            <div class="timeline-name doran-name">DORAN</div>
+            <div class="timeline-track" id="doranTrack"></div>
+        </div>
+
+    </div>
+
+    <div class="year-detail" id="yearDetail">
+        <div id="yearDetailContent">
+            <p>CHOOSE A YEAR</p>
+            <h3>Every year holds a story.</h3>
+            <span>Chạm vào một năm để khám phá hành trình.</span>
+        </div>
+        <div class="year-navigation" aria-label="Điều hướng năm">
+            <button id="journeyPrevious" type="button" onclick="changeJourneyYear(-1)" disabled>
+                ← PREVIOUS
+            </button>
+            <button id="journeyNext" type="button" onclick="changeJourneyYear(1)" disabled>
+                NEXT →
+            </button>
+        </div>
+        <div id="sharedYearGallery" class="shared-year-gallery" aria-live="polite">
+            <div class="shared-year-heading">
+                <h3 id="sharedYearTitle"></h3>
+            </div>
+
+            <div class="shared-id-row">
+                <div class="shared-photo-card">
+                    <span class="photo-label">PLAYER I · CHOVY</span>
+                    <img id="sharedChovyID" src="" alt="Chovy ID"
+                         role="button" tabindex="0" aria-label="View full image: Chovy ID">
+                    <p>CHOVY</p>
+                </div>
+                <div class="shared-photo-card">
+                    <span class="photo-label">PLAYER II · DORAN</span>
+                    <img id="sharedDoranID" src="" alt="Doran ID"
+                         role="button" tabindex="0" aria-label="View full image: Doran ID">
+                    <p>DORAN</p>
+                </div>
+            </div>
+
+            <div class="shared-memory-row">
+                <div class="shared-photo-card memory-card">
+                    <span class="photo-label">A MOMENT TO REMEMBER I</span>
+                    <img id="sharedMemory01" src="" alt="Memory 01"
+                         role="button" tabindex="0" aria-label="View full image: Memory 01">
+                    <div class="shared-memory-caption" id="sharedMemoryCaption01" hidden>
+                        <strong></strong>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="shared-photo-card memory-card">
+                    <span class="photo-label">A MOMENT TO REMEMBER II</span>
+                    <img id="sharedMemory02" src="" alt="Memory 02"
+                         role="button" tabindex="0" aria-label="View full image: Memory 02">
+                    <div class="shared-memory-caption" id="sharedMemoryCaption02" hidden>
+                        <strong></strong>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="map-section" id="map">
+    <h2 class="map-title">Our Starlit Moments Trail</h2>
+    <p class="map-subtitle">Two Souls - A Myriad of Moments · ONE JOURNEY</p>
+    <p class="map-instruction">
+        ✦ Chạm vào mỗi ngôi sao để khám phá một khoảnh khắc
+    </p>
+
+    <div class="map-wrapper" id="mapWrapper">
+
+        <svg class="constellation"
+             viewBox="0 0 1000 740"
+             preserveAspectRatio="none"
+             id="starLines"
+             aria-hidden="true">
+        </svg>
+
+        <div class="decorative-stars" aria-hidden="true">
+            <span class="decorative-star decorative-star--northwest"></span>
+            <span class="decorative-star decorative-star--northeast"></span>
+            <span class="decorative-star decorative-star--west"></span>
+            <span class="decorative-star decorative-star--east"></span>
+            <span class="decorative-star decorative-star--southwest"></span>
+            <span class="decorative-star decorative-star--southeast"></span>
+            <span class="decorative-star decorative-star--south"></span>
+        </div>
+
+        <div class="extra-exhibition-stars" id="extraExhibitionStars"
+             role="group" aria-label="Extra Exhibition artwork stars"></div>
+
+        <div id="starNodes"></div>
+
+    </div>
+</section>
+
+<section class="wedding-section" id="weddingInvitation">
+    <div class="final-moment-stars" aria-hidden="true">
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+        <span class="final-moment-star"></span>
+    </div>
+    <div class="wedding-intro" id="weddingIntro">
+        <div class="eyebrow">A NEW CHAPTER</div>
+        <h2>One Last Star</h2>
+        <p>
+            Khi hành trình của những vì sao khép lại, hãy chạm vào ngôi sao
+            cuối cùng để nhận lời mời đặc biệt.
+        </p>
+        <button class="wedding-star" type="button"
+                aria-label="Mở thiệp cưới"
+                aria-disabled="true"
+                disabled
+                onclick="openWeddingNameDialog()">
+            <span class="wedding-star-label">OPEN OUR INVITATION</span>
+        </button>
+    </div>
+
+    <article class="wedding-card" id="weddingCard"
+             aria-label="Thiệp mời đám cưới" aria-hidden="true">
+        <div class="wedding-cover" id="weddingCover" aria-hidden="true">
+            <div>
+                <div class="wedding-cover-kicker">WEDDING INVITATION</div>
+                <h2>
+                    CHOVY
+                    <span>&amp;</span>
+                    DORAN
+                </h2>
+            </div>
+        </div>
+        <div class="wedding-card-art">
+            <img class="wedding-card-image" id="weddingCardImage"
+                 src="" alt="Bức tranh kỷ niệm của Chovy và Doran">
+            <p class="wedding-card-caption">
+                CHOVY &amp; DORAN
+                <span class="wedding-card-slogan">A VOW BEYOND TIME</span>
+            </p>
+        </div>
+        <div class="wedding-card-details">
+            <div class="wedding-card-kicker">WEDDING INVITATION</div>
+            <h2>
+                <span id="weddingGroom"></span>
+                <span>&amp;</span>
+                <span id="weddingBride"></span>
+            </h2>
+            <p class="wedding-card-message" id="weddingMessage"></p>
+            <div class="wedding-card-meta">
+                <p class="wedding-card-date">
+                    <strong>DATE</strong>
+                    <span id="weddingDate"></span>
+                </p>
+                <p class="wedding-card-time">
+                    <strong>TIME</strong>
+                    <span id="weddingTime"></span>
+                </p>
+                <p class="wedding-card-venue">
+                    <strong>VENUE</strong>
+                    <span id="weddingVenue"></span>
+                </p>
+            </div>
+            <p class="wedding-card-guest">
+                Kính mời <span id="weddingGuestName"></span>
+            </p>
+        </div>
+    </article>
+
+    <button class="wedding-continue" id="weddingContinue" type="button"
+            onclick="continueToPhotobooth()">
+        <span>✦ CONTINUE TO PHOTOBOOTH →</span>
+    </button>
+    <p class="wedding-countdown" id="weddingCountdown"
+       aria-live="polite">AUTO CONTINUE IN 01:30</p>
+</section>
+
+<div class="wedding-dialog" id="weddingNameDialog"
+     role="dialog" aria-modal="true" aria-labelledby="weddingDialogTitle"
+     onclick="closeWeddingNameDialogOutside(event)">
+    <form class="wedding-form" id="weddingNameForm">
+        <h2 id="weddingDialogTitle">Your Name</h2>
+        <p>Cùng nhau chứng kiến khoảng khắc này cùng chúng mình nhé.</p>
+        <label for="weddingGuestInput">TÊN CỦA BẠN</label>
+        <input id="weddingGuestInput" name="guestName" type="text"
+               maxlength="60" autocomplete="name" required>
+        <button type="submit">OPEN OUR INVITATION ✦</button>
+    </form>
+</div>
+
+<div class="wedding-transition" id="weddingTransition" aria-hidden="true">
+    <span class="wedding-transition-star"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+    <span class="wedding-transition-spark"></span>
+</div>
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="modal-content">
+
+        <img class="modal-image" id="modalImage" src="" alt="Artwork">
+
+        <div class="modal-info">
+
+            <div class="modal-year" id="modalYear"></div>
+
+            <h2 id="modalTitle"></h2>
+
+            <p class="modal-subtitle" id="modalSubtitle"></p>
+
+            <p id="modalDescription"></p>
+
+            <a class="external-link"
+               id="modalLink"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+               EXPLORE MORE ↗
+            </a>
+
+            <div class="modal-nav">
+                <button onclick="changeStar(-1)">← PREVIOUS</button>
+                <button onclick="changeStar(1)">NEXT →</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal extra-exhibition-modal" id="extraExhibitionModal"
+     role="dialog" aria-modal="true" aria-labelledby="extraExhibitionTitle"
+     onclick="closeExtraExhibitionOutside(event)">
+    <button class="close" type="button" aria-label="Close Extra Exhibition artwork"
+            onclick="closeExtraExhibitionModal()">×</button>
+
+    <div class="extra-exhibition-content">
+        <img class="extra-exhibition-image" id="extraExhibitionImage"
+             src="" alt="">
+        <div class="extra-exhibition-info">
+            <div class="extra-exhibition-kicker" id="extraExhibitionNumber"></div>
+            <h2 id="extraExhibitionTitle"></h2>
+            <p id="extraExhibitionDescription"></p>
+        </div>
+    </div>
+</div>
+
+<!-- PHOTOBOOTH FRAME DISPLAY -->
+<section class="photobooth-section" id="photobooth">
+    <div class="photobooth-sparkles" aria-hidden="true">
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-small"></span>
+        <span class="photobooth-sparkle photobooth-sparkle-blue photobooth-sparkle-small"></span>
+    </div>
+    <div class="photo-heading-with-chibi">
+        <div class="photo-heading-art photo-heading-art-left">
+            <img src="assets/photobooth-heading-art-left.png"
+                 class="heading-chibi chibi-left"
+                 alt="Chovy chibi art with flowers" draggable="false">
+        </div>
+
+        <div class="photobooth-heading">
+            <p class="photo-eyebrow">CHOCELYN_ × PHOTO TIME</p>
+            <h2>A Vow Beyond Time</h2>
+            <p class="photo-slogan">
+                Từng ngày gặp gỡ, một khoảnh nên thơ,<br>
+                Trăm lần tương ngộ, vạn khoảnh mộng mơ.
+            </p>
+        </div>
+
+        <div class="photo-heading-art photo-heading-art-right">
+            <img src="assets/photobooth-heading-art-right.png"
+                 class="heading-chibi chibi-right"
+                 alt="Doran chibi" draggable="false">
+        </div>
+    </div>
+
+    <div class="photobooth-layout">
+        <div class="fourcut-group">
+            <figure class="frame-display frame-display-four">
+                <img class="preview-frame frame-four frame-blue"
+                     src="assets/photobooth-4cut-02.png"
+                     alt="Together, Always four-cut photobooth frame"
+                     draggable="false" loading="lazy" decoding="async">
+            </figure>
+
+            <figure class="frame-display frame-display-four">
+                <img class="preview-frame frame-four frame-pink"
+                     src="assets/photobooth-4cut-01.jpg"
+                     alt="Our Moments four-cut photobooth frame"
+                     draggable="false" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="photobooth-chibi-slot fourcut-chibi-left">
+                <img src="assets/photobooth-chibi-couple.png"
+                     alt="Chibi đôi mặc vest" draggable="false">
+            </div>
+            <div class="photobooth-chibi-slot fourcut-chibi-right">
+                <img src="assets/photobooth-chibi-cat.png"
+                     alt="Mèo chibi" draggable="false">
+            </div>
+        </div>
+
+        <div class="sixcut-group">
+            <figure class="frame-display frame-display-six">
+                <img class="preview-frame frame-six frame-purple"
+                     src="assets/photobooth-6cut.png"
+                     alt="A Thousand Memories six-cut photobooth frame"
+                     draggable="false" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="photobooth-chibi-slot sixcut-chibi-top">
+                <img src="assets/photobooth-chibi-flowers.png"
+                     alt="Chibi đôi mặc vest và hoa" draggable="false">
+            </div>
+            <div class="photobooth-chibi-slot sixcut-chibi-bottom">
+                <img src="assets/photobooth-chibi-rabbit.png"
+                     alt="Thỏ chibi" draggable="false">
+            </div>
+        </div>
+    </div>
+
+    <div class="photobooth-info">
+        <p>15.12.2026 — 14.01.2027</p>
+        <p>PHOTO TIME · ALL BRANCHES</p>
+        <a href="https://www.facebook.com/share/p/1DYZE4KdQ7/" target="_blank" rel="noopener noreferrer">
+            VISIT THE PROJECT ↗
+        </a>
+    </div>
+</section>
+
+<section class="ending" id="ending">
+    <div class="eyebrow">THE STARLIGHT EPILOGUE</div>
+    <h2>Between Our Moments</h2>
+    <p>
+        Giữa những khoảnh khắc của chúng ta là...<br>
+        Chúng ta.<br>
+        Dù cho đêm tối hay ngày sáng, dù cho bão tố hay vinh quang,<br>
+        Ta vẫn bên nhau, cùng nhau và gặp nhau giữa chốn bạt ngàn Summoner Rift xanh thẳm.
+    </p>
+</section>
+
+<footer>
+    PROJECT BY CHOCELYN_ · A CHRONICLE OF CHOVY × DORAN
+</footer>
+
+<!-- MIDNIGHT RADIO -->
+<div id="midnightRadio" class="midnight-radio">
+    <div class="radio-info">
+        <div class="radio-indicator" id="radioIndicator"></div>
+        <div class="radio-text">
+            <span class="radio-eyebrow">MIDNIGHT RADIO</span>
+            <div id="radioSongName" class="radio-song">Select a star to listen</div>
+            <div id="radioSongYear" class="radio-year">A SOUNDTRACK OF OUR YEARS</div>
+        </div>
+    </div>
+    <div class="radio-controls">
+        <button id="radioPlayBtn" onclick="toggleRadioPlayback()" aria-label="Play or pause">
+            ▶
+        </button>
+    </div>
+    <div class="radio-volume">
+        <span>♪</span>
+        <input id="radioVolume" type="range" min="0" max="100" value="40"
+               aria-label="Volume" oninput="setRadioVolume(this.value)">
+    </div>
+    <button class="radio-close" onclick="toggleRadioVisibility()" aria-label="Hide music player">
+        ×
+    </button>
+</div>
+
+<audio id="radioAudio" preload="none"></audio>
+
+<script>
+
+const weddingDetails = {
+    Love: "Chovy",
+    Life: "Doran",
+    Date: "15.01.2027",
+    Time: "18:00",
+    Venue: "The Starlight Garden",
+    message: "May our story continue beyond time.",
+    image: "file:///C:/Users/HP/Downloads/Untitled423_20260921225250.png"
+};
+
+/* =================================
+   EDIT YOUR 13 MOMENTS HERE
+
+   x, y: vị trí ngôi sao (%)
+   year: năm của khoảnh khắc
+   image: đường dẫn ảnh
+   link: đường dẫn bài viết bên ngoài
+================================= */
+
+const moments = [
+
+{
+    year: "2019",
+    title: "The Beginning",
+    subtitle: "A new chapter",
+    image: "file:///C:/Users/HP/Downloads/Illustration%20(1).png",
+    description: "Thiếu Niên thuở Niên Thiếu\nKhoảnh khắc đầu tiên của hành trình.\nHọ bên nhau khi tiếng Điểu Sư còn vang vọng.\n Lúc cháy bỏng, lúc cháy bỏng, lúc nhiệt huyết tuổi thanh xuân.\nLúc giông, lúc bão, lúc mưa sa, lúc bước qua,\n ta chẳng còn gì để mất cho năm tháng tuổi trẻ.",
+    link: "",
+    x: 14.75, y: 24,
+    major: true
+},
+{
+    year: "2019",
+    title: "First Encounter",
+    subtitle: "A thousand possibilities",
+    image: "file:///C:/Users/HP/Downloads/2019.png",
+    description: "Hai con đường gặp nhau và mở ra những điều chưa biết.",
+    link: "",
+    x: 22.4, y: 36
+},
+{
+    year: "2020",
+    title: "Young Dreams",
+    subtitle: "The days of youth",
+    image: "file:///C:/Users/HP/Downloads/2020.png",
+    description: "Phiêu Mộng Trời Xanh\n Ta kể ngàn câu chuyện qua giấc mộng\n Ta đem ngàn giấc mơ qua trời không\n Ta khắc tên mình và tuổi trẻ \n Qua phố vắng, qua những miền nắm chẳng gọi thành tên.",
+    link: "",
+    x: 37.35, y: 22
+},
+{
+    year: "2020",
+    title: "Beyond the Sky",
+    subtitle: " The horizon awaits",
+    image: "file:///C:/Users/HP/Downloads/Kh%C3%B4ng%20C%C3%B3%20Ti%C3%AAu%20%C4%90%E1%BB%8124_20260110151424%20(1).png",
+    description: "Mây Sang Mộng Ngàn\n Vượt ngàn áng mây, băng muôn trùng dặm\n Ta đi qua những miền mộng chưa gọi thành tên\n .",
+    link: "",
+    x: 48.85, y: 36
+},
+{
+    year: "2021",
+    title: "Golden Season",
+    subtitle: "A season to remember",
+    image: "file:///C:/Users/HP/Downloads/2021.png",
+    description: "Hành trình nào cũng có những đoạn đường không dễ dàng",
+    link: "",
+    x: 61.5, y: 17,
+    major: true
+},
+{
+    year: "2022",
+    title: "The Long Road",
+    subtitle: "Through every challenge",
+    image: "file:///C:/Users/HP/Downloads/2fe6a892-21a4-4d4d-aafc-e8077fbbe7f1.jpg",
+    description: "Một mùa ký ức không dễ phai.",
+    link: "",
+    x: 75.3, y: 32
+},
+{
+    year: "2022",
+    title: "Starlight",
+    subtitle: "A light in the dark",
+    image: "file:///C:/Users/HP/Downloads/cr22.png",
+    description: "Ánh sáng vẫn hiện hữu giữa những ngày xa.",
+    link: "",
+    x: 86, y: 46
+},
+{
+    year: "2023",
+    title: "Our Moment",
+    subtitle: "Together again",
+    image: "file:///C:/Users/HP/Downloads/cr23.png",
+    description: "Những khoảnh khắc được lưu giữ qua năm tháng.",
+    link: "",
+    x: 70.7, y: 60
+},
+{
+    year: "2023",
+    title: "New Horizons",
+    subtitle: "A different beginning",
+    image: "file:///C:/Users/HP/Downloads/cr23summer.png",
+    description: "Một chân trời mới đang mở ra.",
+    link: "",
+    x: 52.3, y: 53
+},
+{
+    year: "2023",
+    title: "The Promise",
+    subtitle: "Beyond the moment",
+    image: "file:///C:/Users/HP/Downloads/bdn2%20(1).png",
+    description: "Những điều chưa nói vẫn luôn được gửi gắm.",
+    link: "",
+    x: 38.5, y: 68
+},
+{
+    year: "2024",
+    title: "Eternal Summer",
+    subtitle: "The warmth remains",
+    image: "file:///C:/Users/HP/Downloads/2024.png",
+    description: "Tuổi trẻ vẫn còn ở đó, trong từng khung hình.",
+    link: "",
+    x: 22.4, y: 76
+},
+{
+    year: "2025",
+    title: "The Rising Star",
+    subtitle: "A brighter tomorrow",
+    image: "file:///C:/Users/HP/Downloads/Illustration4.png",
+    description: "Một hành trình tiếp tục vươn tới những vì sao.",
+    link: "",
+    x: 56.9, y: 85,
+    major: true
+},
+{
+    year: "2026",
+    title: "Our Constellation",
+    subtitle: "Until we meet again",
+    image: "file:///C:/Users/HP/Downloads/Kh%C3%B4ng%20C%C3%B3%20Ti%C3%AAu%20%C4%90%E1%BB%8178_20260509194539.png",
+    description: "Dù cho ra sao chúng ta vẫn là chúng ta trong muôn vàn khoảnh khắc.",
+    link: "",
+    x: 86, y: 83,
+    major: true
+}
+
+];
+
+function openWeddingNameDialog() {
+    if (!document.getElementById("weddingInvitation")
+        .classList.contains("final-moment-ready")) return;
+
+    const dialog = document.getElementById("weddingNameDialog");
+    dialog.classList.add("active");
+    document.body.style.overflow = "hidden";
+    window.setTimeout(() => {
+        document.getElementById("weddingGuestInput").focus();
+    }, 0);
+}
+
+function closeWeddingNameDialog() {
+    document.getElementById("weddingNameDialog").classList.remove("active");
+    document.getElementById("weddingNameDialog").classList.remove("closing");
+    document.body.style.overflow = "";
+}
+
+function closeWeddingNameDialogOutside(event) {
+    if (event.target.id === "weddingNameDialog") {
+        closeWeddingNameDialog();
+    }
+}
+
+function revealWeddingCard(guestName) {
+    const card = document.getElementById("weddingCard");
+    const image = document.getElementById("weddingCardImage");
+    const dialog = document.getElementById("weddingNameDialog");
+
+    document.getElementById("photobooth")
+        .classList.add("invitation-received");
+
+    image.src = weddingDetails.image;
+    image.alt =
+        "Bức ảnh thiệp cưới của Chovy và Doran";
+    image.onload = () => {
+        try {
+            card.style.setProperty(
+                "--wedding-border-color",
+                sampleArtworkGlowColor(image, "#d8c49a")
+            );
+        } catch (error) {
+            console.warn(
+                "Không thể lấy màu viền từ ảnh thiệp; dùng màu mặc định.",
+                error
+            );
+            card.style.setProperty(
+                "--wedding-border-color",
+                "rgba(218, 195, 145, .55)"
+            );
+        }
+    };
+    if (image.complete && image.naturalWidth > 0) image.onload();
+    document.getElementById("weddingGroom").textContent = weddingDetails.groom;
+    document.getElementById("weddingBride").textContent = weddingDetails.bride;
+    document.getElementById("weddingDate").textContent = weddingDetails.date;
+    document.getElementById("weddingTime").textContent = weddingDetails.time;
+    document.getElementById("weddingVenue").textContent = weddingDetails.venue;
+    document.getElementById("weddingMessage").textContent =
+        weddingDetails.message;
+    document.getElementById("weddingGuestName").textContent = guestName;
+
+    dialog.classList.add("closing");
+    window.setTimeout(() => {
+        closeWeddingNameDialog();
+        document.getElementById("weddingIntro").hidden = true;
+        card.classList.add("active", "is-opening");
+        card.setAttribute("aria-hidden", "false");
+        document.getElementById("weddingCover").classList.add("active");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        window.setTimeout(() => {
+            const cover = document.getElementById("weddingCover");
+            cover.classList.remove("active");
+            cover.classList.add("closing");
+            card.classList.remove("is-opening");
+            card.classList.add("is-turning");
+
+            window.setTimeout(() => {
+                cover.classList.remove("closing");
+                cover.hidden = true;
+                card.classList.remove("is-turning");
+                startWeddingCardTimer();
+            }, 1050);
+        }, 2200);
+    }, 450);
+}
+
+let weddingCountdownTimer = null;
+let weddingPhotoTimer = null;
+
+function startWeddingCardTimer() {
+    if (weddingPhotoTimer) window.clearTimeout(weddingPhotoTimer);
+
+    weddingPhotoTimer = window.setTimeout(() => {
+        document.getElementById("weddingContinue").classList.add("active");
+        document.getElementById("weddingCountdown").classList.add("active");
+        startWeddingCountdown();
+        weddingPhotoTimer = null;
+    }, 120000);
+}
+
+function startWeddingCountdown() {
+    if (weddingCountdownTimer) window.clearInterval(weddingCountdownTimer);
+
+    let secondsRemaining = 90;
+    const countdown = document.getElementById("weddingCountdown");
+
+    const render = () => {
+        const minutes = String(Math.floor(secondsRemaining / 60)).padStart(2, "0");
+        const seconds = String(secondsRemaining % 60).padStart(2, "0");
+        countdown.textContent = `AUTO CONTINUE IN ${minutes}:${seconds}`;
+    };
+
+    render();
+    weddingCountdownTimer = window.setInterval(() => {
+        secondsRemaining -= 1;
+        render();
+
+        if (secondsRemaining <= 0) {
+            window.clearInterval(weddingCountdownTimer);
+            weddingCountdownTimer = null;
+            continueToPhotobooth();
+        }
+    }, 1000);
+}
+
+function continueToPhotobooth() {
+    const transition = document.getElementById("weddingTransition");
+    if (transition.classList.contains("active")) return;
+
+    if (weddingCountdownTimer) {
+        window.clearInterval(weddingCountdownTimer);
+        weddingCountdownTimer = null;
+    }
+    if (weddingPhotoTimer) {
+        window.clearTimeout(weddingPhotoTimer);
+        weddingPhotoTimer = null;
+    }
+    const card = document.getElementById("weddingCard");
+    const continueButton = document.getElementById("weddingContinue");
+    const countdown = document.getElementById("weddingCountdown");
+
+    transition.classList.add("active");
+    card.style.transition =
+        "opacity .75s ease, transform .95s cubic-bezier(.2,.7,.2,1)";
+    card.style.opacity = "0";
+    card.style.transform = "translateY(-42px) scale(.975)";
+    continueButton.style.opacity = "0";
+    countdown.style.opacity = "0";
+
+    window.setTimeout(() => {
+        document.getElementById("photobooth").scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+            inline: "nearest"
+        });
+    }, 650);
+
+    window.setTimeout(() => {
+        transition.classList.remove("active");
+        card.style.removeProperty("transition");
+        card.style.removeProperty("opacity");
+        card.style.removeProperty("transform");
+        continueButton.style.removeProperty("opacity");
+        countdown.style.removeProperty("opacity");
+    }, 2300);
+}
+
+document.getElementById("weddingNameForm")
+    .addEventListener("submit", event => {
+        event.preventDefault();
+        const guestName = document.getElementById("weddingGuestInput")
+            .value.trim();
+        if (!guestName) {
+            document.getElementById("weddingGuestInput").focus();
+            return;
+        }
+        revealWeddingCard(guestName);
+    });
+
+/* EXTRA EXHIBITION ARTWORKS — replace these paths and details as needed. */
+const extraExhibitionArtworks = [
+    {
+
+        title: "Where Cicadas Daydream ",
+        image: "file:///C:/Users/HP/Downloads/Kh%C3%B4ng%20C%C3%B3%20Ti%C3%AAu%20%C4%90%E1%BB%8166_20260328211711.png",
+        description: "ID của tuyển thủ Chovy là ngầu nhất ạ"
+    },
+    {
+        title: "Special",
+        image: "file:///C:/Users/HP/Downloads/Untitled423_20260921225250.png",
+        description: "Em nghĩ mình đã tìm được hình mẫu lý tưởng rồi ạ."
+    },
+    {
+        title: " SuperStar in my heart ",
+        image: "file:///C:/Users/HP/Downloads/88785579-b208-4daa-9d01-e54d5a332cdb.jpg",
+        description: "Vì anh ấy là superstar mà nên em muốn xuất hiện bên anh ấy theo cách đặc biệt."
+    },
+    {
+        title: "Mong đợi vào anh cho những ngày mới",
+        image: "file:///C:/Users/HP/Downloads/a36b87db-60a0-4d93-a83c-440b06019ba3.jpg",
+        description: "Năm sau em mong đợi vào màn trình diễn củatuyển thủ Doran."
+    },
+    {
+        title: "Mùa hạ của chúng ta",
+        image: "file:///C:/Users/HP/Downloads/bdn.png",
+        description: "Doranelia đúng là Doranelia mà."
+    },
+    {
+        title: "Dịu dàng",
+        image: "file:///C:/Users/HP/Downloads/11.png",
+        description: "Chovy năm 2019. Em ấy dịu dàng lắm."
+    },
+    {
+        title: "Đàn",
+        image: "file:///C:/Users/HP/Downloads/vest%20th%C3%BA%20n%E1%BB%81n.png",
+        description: "Anh chỉ cần cầu hôn thôi, còn đàn để em lo. Đàn đâu, đànn."
+    }
+];
+
+const extraExhibitionPositions = [
+    { x: 14, y: 8, tone: "champagne", delay: "-1.1s" },
+    { x: 48, y: 7, tone: "soft-gold", delay: "-2.4s" },
+    { x: 88, y: 8, tone: "silver-blue", delay: "-3.6s" },
+    { x: 8, y: 55, tone: "champagne", delay: "-2s" },
+    { x: 91, y: 62, tone: "silver-blue", delay: "-4.1s" },
+    { x: 10, y: 94, tone: "soft-gold", delay: "-3s" },
+    { x: 92, y: 96, tone: "champagne", delay: "-4.7s" }
+];
+
+/* MIDNIGHT RADIO SOUNDTRACKS */
+const yearSoundtracks = {
+    2019: {
+        title: "Lost Stars",
+        src: "file:///C:/Users/HP/Downloads/Adam%20Levine%20-%20Lost%20Stars%20(from%20Begin%20Again).mp3"
+    },
+    2020: {
+        title: "The Sound",
+        src: "file:///C:/Users/HP/Downloads/The%201975%20-%20The%20Sound.mp3"
+    },
+    2021: {
+        title: "Merry Christmas, I Miss You",
+        src: "file:///C:/Users/HP/Downloads/What%20If%20I%20Call%20(Merry%20Christmas,%20i%20miss%20you).mp3"
+    },
+    2022: {
+        title: "Young and Beautiful",
+        src: "file:///C:/Users/HP/Downloads/Lana%20Del%20Rey%20-%20Young%20and%20Beautiful.mp3"
+    },
+    2023: {
+        title: "Let's Get Married",
+        src: "file:///C:/Users/HP/Downloads/Bleachers%20-%20Let%27s%20Get%20Married%20(Official%20Lyric%20Video)%20%20Summer%20Songs.mp3"
+    },
+    2024: {
+        title: "Oceans & Engines",
+        src: "file:///C:/Users/HP/Downloads/NIKI%20-%20Oceans%20%26%20Engines%20(Official%20Lyric%20Video).mp3"
+    },
+    2025: {
+        title: "About You",
+        src: "file:///C:/Users/HP/Downloads/The%201975%20-%20About%20You%20(Official).mp3"
+    },
+    2026: {
+        title: "Robbers",
+        src: "file:///C:/Users/HP/Downloads/The%201975%20-%20Robbers.mp3"
+    }
+};
+
+const radioAudio = document.getElementById("radioAudio");
+let currentMusicYear = null;
+let radioVolume = 40;
+radioAudio.volume = radioVolume / 100;
+radioAudio.addEventListener("playing", function() {
+    updateRadioUI(true);
+});
+radioAudio.addEventListener("pause", function() {
+    updateRadioUI(false);
+});
+radioAudio.addEventListener("ended", function() {
+    updateRadioUI(false);
+});
+
+function playYearMusic(year) {
+    year = Number(year);
+    const track = yearSoundtracks[year];
+    if (!track) return;
+
+    document.getElementById("radioSongName").textContent = track.title;
+    document.getElementById("radioSongYear").textContent =
+        "A SOUNDTRACK OF " + year;
+    currentMusicYear = year;
+
+    radioAudio.src = track.src;
+    startRadioPlayback();
+}
+
+function toggleRadioPlayback() {
+    if (!radioAudio.src) return;
+    if (radioAudio.paused) {
+        startRadioPlayback();
+    } else {
+        radioAudio.pause();
+    }
+}
+
+function setRadioVolume(value) {
+    radioVolume = Number(value);
+    radioAudio.volume = radioVolume / 100;
+}
+
+function startRadioPlayback() {
+    radioAudio.play().catch(function(error) {
+        updateRadioUI(false);
+        console.error(
+            "Unable to play the soundtrack for " + currentMusicYear + ".",
+            error
+        );
+    });
+}
+
+function updateRadioUI(playing) {
+    const indicator = document.getElementById("radioIndicator");
+    const playBtn = document.getElementById("radioPlayBtn");
+    if (!indicator || !playBtn) return;
+
+    if (playing) {
+        indicator.classList.add("playing");
+        playBtn.textContent = "Ⅱ";
+    } else {
+        indicator.classList.remove("playing");
+        playBtn.textContent = "▶";
+    }
+}
+
+function toggleRadioVisibility() {
+    document.getElementById("midnightRadio").classList.toggle("radio-hidden");
+}
+
+/* =================================
+   CONNECTIONS BETWEEN STARS
+
+   Nối các ngôi sao theo hành trình
+================================= */
+
+const connections = [
+    [0,1],[1,2],[2,3],[3,4],
+    [4,5],[5,6],[6,7],[7,8],
+    [8,9],[9,10],[10,11],[11,12],
+
+    // Nhánh phụ
+    [1,3],[3,5],[5,7],[7,9],
+    [2,4],[8,11]
+];
+
+/* DRAW LINES */
+
+const svg = document.getElementById("starLines");
+
+connections.forEach(([a,b]) => {
+    const p1 = moments[a];
+    const p2 = moments[b];
+
+    const line = document.createElementNS(
+        "http://www.w3.org/2000/svg", "line"
+    );
+
+    line.setAttribute("x1", p1.x * 10);
+    line.setAttribute("y1", p1.y * 7.4);
+    line.setAttribute("x2", p2.x * 10);
+    line.setAttribute("y2", p2.y * 7.4);
+
+    svg.appendChild(line);
+});
+
+const journeyDuration = 30;
+const journeyRoute = document.createElementNS(
+    "http://www.w3.org/2000/svg", "path"
+);
+journeyRoute.classList.add("journey-trail");
+journeyRoute.setAttribute("pathLength", "1000");
+journeyRoute.setAttribute(
+    "d",
+    moments.map((moment, index) =>
+        `${index === 0 ? "M" : "L"} ${moment.x * 10} ${moment.y * 7.4}`
+    ).join(" ")
+);
+svg.appendChild(journeyRoute);
+
+const journeyDistances = [0];
+moments.slice(1).forEach((moment, index) => {
+    const previous = moments[index];
+    journeyDistances.push(
+        journeyDistances[index] + Math.hypot(
+            (moment.x - previous.x) * 10,
+            (moment.y - previous.y) * 7.4
+        )
+    );
+});
+const journeyLength = journeyDistances[journeyDistances.length - 1];
+document.getElementById("mapWrapper").style.setProperty(
+    "--journey-duration",
+    journeyDuration + "s"
+);
+
+const fireworkRadii = [20, 23, 19, 24, 21, 22, 20, 23];
+moments.forEach((moment, index) => {
+    const centerX = moment.x * 10;
+    const centerY = moment.y * 7.4;
+    const burstDelay =
+        (journeyDistances[index] / journeyLength * journeyDuration) + "s";
+
+    fireworkRadii.forEach((radius, rayIndex) => {
+        const angle = (rayIndex / fireworkRadii.length) * Math.PI * 2;
+        const ray = document.createElementNS(
+            "http://www.w3.org/2000/svg", "line"
+        );
+        ray.classList.add("journey-firework-ray");
+        ray.setAttribute("x1", centerX + Math.cos(angle) * 12);
+        ray.setAttribute("y1", centerY + Math.sin(angle) * 12);
+        ray.setAttribute("x2", centerX + Math.cos(angle) * radius);
+        ray.setAttribute("y2", centerY + Math.sin(angle) * radius);
+        ray.style.setProperty("--journey-delay", burstDelay);
+        svg.appendChild(ray);
+    });
+});
+
+/* YEAR LABELS AND STARS */
+
+const nodeContainer = document.getElementById("starNodes");
+
+const yearLabelPositions = moments.reduce((positions, moment) => {
+    const position = positions[moment.year];
+    if (position) {
+        position.x += moment.x;
+        position.y = Math.min(position.y, moment.y);
+        position.count += 1;
+    } else {
+        positions[moment.year] = { x: moment.x, y: moment.y, count: 1 };
+    }
+    return positions;
+}, {});
+
+Object.entries(yearLabelPositions).forEach(([year, position]) => {
+    const div = document.createElement("div");
+    div.className = "year-label";
+    div.textContent = year;
+    div.style.left = position.x / position.count + "%";
+    div.style.top = Math.max(2, position.y - 7) + "%";
+    div.style.transform = "translateX(-50%)";
+    nodeContainer.appendChild(div);
+});
+
+/* CREATE STARS */
+
+moments.forEach((moment, index) => {
+
+    const button = document.createElement("button");
+
+    const colorClass = ["2019", "2020", "2022", "2023"].includes(moment.year)
+        ? " year-gold"
+        : " year-white";
+    button.className = "star-node year-" + moment.year + colorClass +
+        (moment.major ? " major" : "");
+
+    button.style.left = moment.x + "%";
+    button.style.top = moment.y + "%";
+
+    button.innerHTML = `
+        <span class="star"></span>
+        <span class="star-number">
+            ${String(index + 1).padStart(2,"0")}
+        </span>
+        <span class="star-name">${moment.title}</span>
+    `;
+    button.querySelector(".star").style.setProperty(
+        "--twinkle-delay",
+        (index % 7) * 0.3 + "s"
+    );
+    button.querySelector(".star").style.setProperty(
+        "--journey-delay",
+        (journeyDistances[index] / journeyLength * journeyDuration) + "s"
+    );
+
+    button.setAttribute(
+        "aria-label",
+        `${moment.year} - ${moment.title}`
+    );
+
+    button.onclick = () => {
+        openModal(index);
+        playYearMusic(moment.year);
+    };
+
+    nodeContainer.appendChild(button);
+});
+
+/* CREATE EXTRA EXHIBITION STARS */
+
+const extraExhibitionContainer =
+    document.getElementById("extraExhibitionStars");
+
+extraExhibitionArtworks.forEach((artwork, index) => {
+    const position = extraExhibitionPositions[index];
+    const button = document.createElement("button");
+    const star = document.createElement("span");
+
+    button.type = "button";
+    button.className = "extra-exhibition-star extra-exhibition-star--" +
+        position.tone;
+    button.style.left = position.x + "%";
+    button.style.top = position.y + "%";
+    button.setAttribute(
+        "aria-label",
+        `Extra Star ${String(index + 1).padStart(2, "0")} — ${artwork.title}`
+    );
+
+    star.className = "extra-exhibition-star-glyph";
+    star.style.setProperty("--extra-star-delay", position.delay);
+    button.appendChild(star);
+    button.addEventListener("click", () => openExtraExhibition(index));
+    extraExhibitionContainer.appendChild(button);
+});
+
+/* ===== PLAYER YEAR JOURNEYS ===== */
+
+const playerHistory = {
+    chovy: [
+        {year:"2018",team:"Griffin",image:"file:///C:/Users/HP/Downloads/GRF_Chovy_2018_Split_2.webp",note:"I think our hard work is being paid back with our results. I feel really good."},
+        {year:"2019",team:"Griffin",image:"file:///C:/Users/HP/Downloads/GRF_Chovy_2019_Split_2.webp",note:"It may look easy, but there no easy opponent to a pro player."},
+        {year:"2020",team:"DRX",image:"file:///C:/Users/HP/Downloads/DRX_Chovy_2020_Split_1.webp",note:"'These days, beating Doran in solo queue makes me very happy.'"},
+        {year:"2021",team:"Hanwha Life",image:"file:///C:/Users/HP/Downloads/HLE_Chovy_2021_Split_1.webp",note:"'I wanted to win, so I researched.'"},
+        {year:"2022",team:"Gen.G",image:"file:///C:/Users/HP/Downloads/GEN_Chovy_2022_Split_1.webp",note:"'I want to be the textbook example for aspiring mid laners'."},
+        {year:"2023",team:"Gen.G",image:"file:///C:/Users/HP/Downloads/GEN_Chovy_2023_WC.webp",note:"'I want to win every match this season.'"},
+        {year:"2024",team:"Gen.G",image:"file:///C:/Users/HP/Downloads/GEN_Chovy_2024_Split_1.webp",note:"'But those moments (of failure) will accumulate, eventually bringing you a great result in the end.'"},
+        {year:"2025",team:"Gen.G",image:"file:///C:/Users/HP/Downloads/GEN_Chovy_2025_Split_1.webp",note:"I was really lucky to reach where I am right now."},
+        {year:"2026",team:"Gen.G",image:"file:///C:/Users/HP/Downloads/GEN_Chovy_2026_Split_1%20(1).webp",note:"'These are the moments when I fought for the goal of performing well in this tournament, for my own story.'"}
+    ],
+
+    doran: [
+        {year:"2019",team:"Griffin",image:"file:///C:/Users/HP/Downloads/GRF_Doran_2019_Split_2.webp",note:" Thank you for always cheering for us. I'll do my best next time as well.."},
+        {year:"2020",team:"DRX",image:"file:///C:/Users/HP/Downloads/DRX_Doran_2020_Split_1.webp",note:"'I want to give myself a 10 (out of 10). I've showed everything I got today.'"},
+        {year:"2021",team:"KT Rolster",image:"file:///C:/Users/HP/Downloads/KT_Doran_2021_Split_1.webp",note:"I try to play as much solo queue as I can. While there are clear differences between the two, solo queue serves as great practice in mastering different champions."},
+        {year:"2022",team:"Gen.G",image:"file:///C:/Users/HP/Downloads/GEN_Doran_2022_Split_1.webp",note:"Personally, I want to be recognized as an exceptional top laner. A good top laner must first have a really solid laning phase. Next season, I want to further hone my laning skills."},
+        {year:"2023",team:"Gen.G ",image:"file:///C:/Users/HP/Downloads/GEN_Doran_2023_WC.webp",note:"“My goal is to become a top laner that can give more options to my team.”"},
+        {year:"2024",team:"Hanwha Life",image:"file:///C:/Users/HP/Downloads/HLE_Doran_2024_Split_1.webp",note:"I always want to work hard and show good performances."},
+        {year:"2025",team:"T1",image:"file:///C:/Users/HP/Downloads/T1_Doran_2025_Split_1.webp",note:"'I know some doubted me, but I always had faith I was the best toplaner in the world'."},
+        {year:"2026",team:"T1",image:"file:///C:/Users/HP/Downloads/T1_Doran_2026_LCK_Cup.webp",note:"'Criticism is Inevitable, I Will Win for the Fans Who Cheered for Me.'"}
+    ]
+};
+
+const sharedYears = ["2019","2020","2022","2023"];
+
+/* Edit shared gallery photos and captions here, independently of the 13 moments. */
+const sharedYearPhotos = {
+    2019: {
+        chovyID: "file:///C:/Users/HP/Downloads/73403933_515396805859526_6396243430971801600_n.jpg",
+        doranID: "file:///C:/Users/HP/Downloads/73145410_515396909192849_4123856361568075776_n.jpg",
+        memory01: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20023949.png",
+        memory02: "file:///C:/Users/HP/Downloads/496923240_122109811244855049_1493629571492366051_n.jpg",
+        memories: [
+            {
+                title: "The Beginning",
+                description: "Hãy nói rằng anh chính là main top."
+            },
+            {
+                title: "Lần đầu cùng nhau",
+                description: "Mình thấy hai đứa này dou vứi nhau rank đỏ lè."
+            }
+        ]
+    },
+    2020: {
+        chovyID: "file:///C:/Users/HP/Downloads/IMG_3044.JPG",
+        doranID: "file:///C:/Users/HP/Downloads/IMG_3045%20(1).JPG",
+        memory01: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20042001.png",
+        memory02: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20042641.png",
+        memories: [
+            {
+                title: "Là Anh",
+                description: "Em biết hình mẫu lý tưởng của mình là ai rồi"
+            },
+            {
+                title: "Chỉ có em",
+                description: "Khi mình tháo kính các bạn hong được nhìn thấy đâu, cho mỗi em thấy thui ."
+            }
+        ]
+    },
+    2021: {
+        chovyID: "file:///C:/Users/HP/Downloads/IMG_6822.JPG",
+        doranID: "file:///C:/Users/HP/Downloads/IMG_6821.JPG",
+        memory01: "file:///C:/Users/HP/Downloads/IMG_7057.JPG",
+        memory02: "file:///C:/Users/HP/Downloads/IMG_8649%20(1).JPG",
+        memories: [
+            {
+                title: "Đợi",
+                description: "Đợi em xíu, nha anh iu."
+            },
+            {
+                title: "Mong đợi",
+                description: "Năm nay em mong đợi vào màn trình diễn của tuyển thủ Doran/Chovy."
+            }
+        ]
+        
+    },
+    2022: {
+        chovyID: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20043341.png",
+        doranID: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20043351.png",
+        memory01: "file:///C:/Users/HP/Downloads/d0c71c84-2236-4be6-945c-94fa8db7cdd7.jpg",
+        memory02: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20045127.png",
+        memories: [
+            {
+                title: "Em là",
+                description: "Yah Hanche Mid đấy à - Ôh Hanche Top đây sao."
+            },
+            {
+                title: "Em thấy",
+                description: "Nếu em ấy hạnh phúc.Thì em cũng cảm thấy hạnh phúc."
+            }
+        ]
+    },
+    2023: {
+        chovyID: "file:///C:/Users/HP/Downloads/fcca9b544b17f4727b4f45c71837cf57.jpg",
+        doranID: "file:///C:/Users/HP/Downloads/92980df6ecc99e9529fb126fd3bf9312.jpg",
+        memory01: "file:///C:/Users/HP/Downloads/73b813e7bc7d485b1f9765d83459df89.jpg",
+        memory02: "file:///C:/Users/HP/Downloads/968a6088ec5788a6ac4db1ec63261afc.jpg",
+        memories: [
+            {
+                title: "Nhìn Anh",
+                description: "Em chọn anh ấy, bởi vì em muốn nhìn thấy dáng vẻ trưởng thành của anh trong hôn lễ của em."
+            },
+            {
+                title: "Với Em",
+                description: "Chúng mình đã quen nhau bốn năm rồi, nếu là yêu là cưới được rồi."
+            }
+        ]
+    },
+    2024: {
+        chovyID: "file:///C:/Users/HP/Downloads/73057ab7e3d3263405a24a96260af365.jpg",
+        doranID: "file:///C:/Users/HP/Downloads/b053a0f5545a67aca5864c9b2c0b0b93.jpg",
+        memory01: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20050947.png",
+        memory02: "file:///C:/Users/HP/Downloads/474838309_122153330426357513_8691467190801958522_n.jpg",
+        memories: [
+            {
+                title: "Quay lại",
+                description: "Nếu có cỗ máy thời gian, Anh muốn quay về thời điểm nào... Jihoon năm 19 dịu dàng lắm."
+            },
+            {
+                title: "Không thể tưởng tượng rằng",
+                description: "Hyeonjoonie thay đổi rồi, anh ấy mà cũng chơi TfT á, haizzz"
+            }
+        ]
+    },
+    2025: {
+        chovyID: "file:///C:/Users/HP/Downloads/740834878dc673e2d84c92a1d16b3e04.jpg",
+        doranID: "file:///C:/Users/HP/Downloads/44476ced14d8ad68876b6c1d7c435791.jpg",
+        memory01: "file:///C:/Users/HP/OneDrive/Ta%CC%80i%20li%C3%AA%CC%A3u/Hi%CC%80nh%20a%CC%89nh/A%CC%89nh%20chu%CC%A3p%20ma%CC%80n%20hi%CC%80nh/Screenshot%202026-12-15%20052303.png",
+        memory02: "file:///C:/Users/HP/Downloads/517429345_122125910024855049_2195169596234083041_n.jpg",
+        memories: [
+            {
+                title: "Độc chiếm",
+                description: "Suốt hành trình thi đấu của mình chỉ có 1 vị độc chiếm hết nửa quản thời gian đấy."
+            },
+            {
+                title: "Có phải Anh",
+                description: "Chờ chút đã, có phải là Doranie không ?."
+            }
+        ]
+    },
+    2026: {
+        chovyID: "file:///C:/Users/HP/Downloads/96a41b9e2dde2448254d2cf9ce9dbef6.jpg",
+        doranID: "file:///C:/Users/HP/Downloads/9d690d7f1694657d1262590d37cf7151.jpg",
+        memory01: "file:///C:/Users/HP/Downloads/3810cd65-aeba-4dac-92cf-d29afaed3d9c.jpg",
+        memory02: "file:///C:/Users/HP/Downloads/831325033_122192620706855049_7526201929708805298_n.jpg",
+        memories: [
+            {
+                title: "Gặp",
+                description: "Vất vả rồi."
+            },
+            {
+                title: "Vẫn là chúng ta",
+                description: "Dù cho ra sao chúng ta vẫn là chúng ta trong muôn vàn khoảnh khắc."
+            }
+        ]
+    }
+};
+
+let selectedJourneyYear = null;
+let currentPlayer = null;
+let currentPlayerIndex = -1;
+
+function showSharedYear(year) {
+    const data = sharedYearPhotos[year];
+    const gallery = document.getElementById("sharedYearGallery");
+
+    if (!data || !gallery) return;
+
+    document.getElementById("sharedYearTitle").textContent = year;
+    document.getElementById("sharedChovyID").src = data.chovyID;
+    document.getElementById("sharedDoranID").src = data.doranID;
+    document.getElementById("sharedMemory01").src = data.memory01;
+    document.getElementById("sharedMemory02").src = data.memory02;
+
+    [1, 2].forEach((memoryNumber, index) => {
+        const caption = document.getElementById(
+            `sharedMemoryCaption0${memoryNumber}`
+        );
+        const memory = data.memories && data.memories[index];
+        caption.querySelector("strong").textContent = memory ? memory.title : "";
+        caption.querySelector("span").textContent =
+            memory ? memory.description : "";
+        caption.hidden = !memory;
+    });
+
+    gallery.classList.remove("active");
+    void gallery.offsetWidth;
+    gallery.classList.add("active");
+}
+
+function sampleArtworkGlowColor(image, fallbackColor) {
+    if (!image.complete || image.naturalWidth === 0) return fallbackColor;
+
+    const sampleSize = 24;
+    const canvas = document.createElement("canvas");
+    canvas.width = sampleSize;
+    canvas.height = sampleSize;
+    const context = canvas.getContext("2d");
+    if (!context) {
+        throw new Error("Unable to create a canvas for artwork color sampling.");
+    }
+
+    let pixels;
+    try {
+        context.drawImage(image, 0, 0, sampleSize, sampleSize);
+        pixels = context.getImageData(0, 0, sampleSize, sampleSize).data;
+    } catch (error) {
+        if (error && error.name === "SecurityError") {
+            console.warn(
+                "Artwork color sampling was blocked; using the star's glow color.",
+                error
+            );
+            return fallbackColor;
+        }
+        throw error;
+    }
+
+    let red = 0;
+    let green = 0;
+    let blue = 0;
+    let totalWeight = 0;
+
+    for (let i = 0; i < pixels.length; i += 4) {
+        const alpha = pixels[i + 3] / 255;
+        const r = pixels[i];
+        const g = pixels[i + 1];
+        const b = pixels[i + 2];
+        const brightness = Math.max(r, g, b);
+        if (alpha < .35 || brightness < 32) continue;
+
+        const saturation =
+            (brightness - Math.min(r, g, b)) / brightness;
+        const weight = alpha * (.25 + saturation) * brightness / 255;
+        red += r * weight;
+        green += g * weight;
+        blue += b * weight;
+        totalWeight += weight;
+    }
+
+    if (totalWeight === 0) return fallbackColor;
+
+    const soften = channel =>
+        Math.round(channel / totalWeight * .78 + 255 * .22);
+    return `rgb(${soften(red)}, ${soften(green)}, ${soften(blue)})`;
+}
+
+function setArtworkImage(image, source, fallbackColor) {
+    const safeFallback = fallbackColor || "#d8c49a";
+    const requestId = String(
+        (Number(image.dataset.artworkRequestId) || 0) + 1
+    );
+    image.dataset.artworkRequestId = requestId;
+    image.style.setProperty("--artwork-glow-color", safeFallback);
+
+    image.onload = () => {
+        if (image.dataset.artworkRequestId !== requestId) return;
+        const glowColor = sampleArtworkGlowColor(image, safeFallback);
+        image.style.setProperty("--artwork-glow-color", glowColor);
+    };
+    image.onerror = () => {
+        if (image.dataset.artworkRequestId !== requestId) return;
+        image.style.setProperty("--artwork-glow-color", safeFallback);
+    };
+
+    image.src = source;
+    if (image.complete && image.naturalWidth > 0) image.onload();
+}
+
+function animateArtworkTransition(element, direction) {
+    const offset = direction > 0 ? 18 : direction < 0 ? -18 : 10;
+    element.style.setProperty("--artwork-transition-offset", offset + "px");
+    element.classList.remove("artwork-transition");
+    void element.offsetWidth;
+    element.classList.add("artwork-transition");
+}
+
+function buildTimeline(player, elementId) {
+    const track = document.getElementById(elementId);
+
+    // Keep both rows aligned by calendar year. Doran's first real card is 2019.
+    if (player === "doran") {
+        const spacer = document.createElement("div");
+        spacer.className = "year-node placeholder";
+        spacer.setAttribute("aria-hidden", "true");
+        track.appendChild(spacer);
+    }
+
+    playerHistory[player].forEach(item => {
+        const button = document.createElement("button");
+        button.className = "year-node";
+        button.dataset.player = player;
+        button.dataset.year = item.year;
+
+        if (sharedYears.includes(item.year)) {
+            button.classList.add("shared");
+        }
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = `${player} ${item.year} player card`;
+        image.loading = "lazy";
+        image.onerror = () => {
+            image.style.opacity = ".15";
+            image.alt = "Image not added yet";
+        };
+
+        const meta = document.createElement("div");
+        meta.className = "year-card-meta";
+
+        const year = document.createElement("span");
+        year.textContent = item.year;
+
+        const team = document.createElement("small");
+        team.textContent = item.team;
+
+        meta.append(year, team);
+        button.append(image, meta);
+
+        button.onclick = () => {
+            showYear(item.year);
+            openPlayerCard(player, item);
+        };
+
+        track.appendChild(button);
+    });
+}
+
+function showYear(year) {
+    year = String(year);
+    selectedJourneyYear = Number(year);
+
+    document.querySelectorAll(".year-node")
+        .forEach(node => {
+            node.classList.toggle("active", node.dataset.year === year);
+        });
+
+    const c = playerHistory.chovy.find(x => x.year === year);
+    const d = playerHistory.doran.find(x => x.year === year);
+    const shared = sharedYears.includes(year);
+
+    document.getElementById("yearDetailContent").innerHTML = `
+        <p>${shared ? "✦ SHARED YEAR ✦" : "INDIVIDUAL JOURNEYS"}</p>
+        <h3>${year} — ${shared ? "Where Our Stars Meet" : "Two Different Paths"}</h3>
+        <span>
+            CHOVY · ${c ? c.team : "—"}<br>
+            ${c ? c.note : ""}<br><br>
+            DORAN · ${d ? d.team : "—"}<br>
+            ${d ? d.note : ""}
+        </span>
+        <div class="detail-images">
+            ${c ? `<img src="${c.image}" alt="Chovy ${year}" role="button" tabindex="0" aria-label="View full image: Chovy ${year}">` : ""}
+            ${d ? `<img src="${d.image}" alt="Doran ${year}" role="button" tabindex="0" aria-label="View full image: Doran ${year}">` : ""}
+        </div>
+    `;
+
+    const years = playerHistory.chovy.map(item => Number(item.year));
+    const yearIndex = years.indexOf(selectedJourneyYear);
+    document.getElementById("journeyPrevious").disabled = yearIndex <= 0;
+    document.getElementById("journeyNext").disabled =
+        yearIndex < 0 || yearIndex >= years.length - 1;
+
+    if (sharedYearPhotos[year]) {
+        showSharedYear(Number(year));
+    } else {
+        document.getElementById("sharedYearGallery").classList.remove("active");
+    }
+}
+
+const yearDetail = document.getElementById("yearDetail");
+const yearDetailImageSelector = ".detail-images img, .shared-photo-card img";
+
+yearDetail.addEventListener("click", event => {
+    const image = event.target.closest(yearDetailImageSelector);
+    if (image) openYearImagePreview(image);
+});
+
+yearDetail.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const image = event.target.closest(yearDetailImageSelector);
+    if (!image) return;
+    event.preventDefault();
+    openYearImagePreview(image);
+});
+
+function changeJourneyYear(direction) {
+    const years = playerHistory.chovy.map(item => Number(item.year));
+    const index = years.indexOf(selectedJourneyYear);
+    const nextIndex = index + direction;
+    if (index < 0 || nextIndex < 0 || nextIndex >= years.length) return;
+    showYear(years[nextIndex]);
+}
+
+function openPlayerCard(player, item, transitionDirection) {
+    current = 0;
+    currentPlayer = player;
+    currentPlayerIndex = playerHistory[player].findIndex(
+        entry => entry.year === item.year
+    );
+    const modal = document.getElementById("modal");
+    setArtworkImage(
+        document.getElementById("modalImage"),
+        item.image,
+        "#d8c49a"
+    );
+    document.getElementById("modalYear").textContent =
+        `${player.toUpperCase()} · ${item.year}`;
+    document.getElementById("modalTitle").textContent = item.team;
+    document.getElementById("modalSubtitle").style.display = "none";
+    document.getElementById("modalDescription").textContent = item.note;
+
+    const link = document.getElementById("modalLink");
+    link.style.display = "none";
+    document.querySelector(".modal-nav").style.display = "flex";
+    updatePlayerCardNavigation();
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    modal.dataset.mode = "player";
+    animateArtworkTransition(
+        document.querySelector("#modal .modal-content"),
+        transitionDirection || 0
+    );
+}
+
+function updatePlayerCardNavigation() {
+    const history = playerHistory[currentPlayer] || [];
+    document.querySelector(".modal-nav button:first-child").disabled =
+        currentPlayerIndex <= 0;
+    document.querySelector(".modal-nav button:last-child").disabled =
+        currentPlayerIndex < 0 || currentPlayerIndex >= history.length - 1;
+}
+
+function changePlayerCard(direction) {
+    const history = playerHistory[currentPlayer] || [];
+    const nextIndex = currentPlayerIndex + direction;
+    if (nextIndex < 0 || nextIndex >= history.length) return;
+
+    const item = history[nextIndex];
+    showYear(item.year);
+    openPlayerCard(currentPlayer, item, direction);
+}
+
+buildTimeline("chovy","chovyTrack");
+buildTimeline("doran","doranTrack");
+
+
+/* =================================
+   ARTWORK MODAL
+================================= */
+
+let current = 0;
+const viewedMoments = new Set();
+
+function openModal(index) {
+    current = index;
+    currentPlayer = null;
+    currentPlayerIndex = -1;
+    document.querySelector(".modal-nav").style.display = "flex";
+    document.querySelectorAll(".modal-nav button")
+        .forEach(button => { button.disabled = false; });
+    document.getElementById("modal").dataset.mode = "star";
+    updateModal();
+
+    document.getElementById("modal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+    animateArtworkTransition(
+        document.querySelector("#modal .modal-content"),
+        0
+    );
+}
+
+function updateModal() {
+
+    const m = moments[current];
+    viewedMoments.add(current);
+    const star = document.querySelectorAll(".star-node")[current];
+    const fallbackColor = star
+        ? getComputedStyle(star.querySelector(".star"))
+            .getPropertyValue("--star-color").trim()
+        : "#d8c49a";
+
+    setArtworkImage(
+        document.getElementById("modalImage"),
+        m.image,
+        fallbackColor
+    );
+    document.getElementById("modalYear").textContent =
+        `CHAPTER ${String(current+1).padStart(2,"0")} · ${m.year}`;
+
+    document.getElementById("modalTitle").textContent = m.title;
+
+    const subtitle = document.getElementById("modalSubtitle");
+    subtitle.textContent = m.subtitle || "";
+    subtitle.style.display = m.subtitle ? "block" : "none";
+
+    document.getElementById("modalDescription").textContent =
+        m.description;
+
+    const link = document.getElementById("modalLink");
+
+    if(m.link && m.link.trim() !== "") {
+        link.href = m.link;
+        link.style.display = "inline-block";
+    } else {
+        link.style.display = "none";
+        link.removeAttribute("href");
+    }
+}
+
+function closeModal() {
+    const completedAllMoments =
+        document.getElementById("modal").dataset.mode === "star" &&
+        viewedMoments.size === moments.length;
+
+    document.getElementById("modal")
+        .classList.remove("active");
+    document.querySelector(".modal-nav").style.display = "flex";
+    document.getElementById("modal").dataset.mode = "star";
+    document.body.style.overflow = "";
+
+    if (completedAllMoments) {
+        const weddingSection = document.getElementById("weddingInvitation");
+        weddingSection.classList.add("final-moment-ready");
+        const weddingStar = weddingSection.querySelector(".wedding-star");
+        weddingStar.disabled = false;
+        weddingStar.setAttribute("aria-disabled", "false");
+        window.setTimeout(() => {
+            weddingSection.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 350);
+    }
+}
+
+function outsideClose(event) {
+    if(event.target.id === "modal") closeModal();
+}
+
+function changeStar(direction) {
+    const modal = document.getElementById("modal");
+    if (modal.dataset.mode === "player") {
+        changePlayerCard(direction);
+        return;
+    }
+
+    current = (current + direction + moments.length)
+        % moments.length;
+
+    updateModal();
+    animateArtworkTransition(
+        document.querySelector("#modal .modal-content"),
+        direction
+    );
+}
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        document.getElementById("weddingNameDialog").classList.contains("active")
+    ) {
+        closeWeddingNameDialog();
+        return;
+    }
+
+    if(!document.getElementById("modal")
+        .classList.contains("active")) return;
+
+    if(event.key === "Escape") closeModal();
+    const modalMode = document.getElementById("modal").dataset.mode;
+    if (modalMode === "star" || modalMode === "player") {
+        if(event.key === "ArrowRight") changeStar(1);
+        if(event.key === "ArrowLeft") changeStar(-1);
+    }
+});
+
+function openExtraExhibition(index) {
+    const artwork = extraExhibitionArtworks[index];
+    if (!artwork) {
+        console.error("Extra Exhibition artwork not found at index " + index + ".");
+        return;
+    }
+
+    const starButton = document.querySelectorAll(".extra-exhibition-star")[index];
+    const fallbackColor = getComputedStyle(
+        starButton.querySelector(".extra-exhibition-star-glyph")
+    ).getPropertyValue("--extra-star-glow").trim();
+
+    const image = document.getElementById("extraExhibitionImage");
+    setArtworkImage(image, artwork.image, fallbackColor);
+    image.alt = artwork.title;
+    document.getElementById("extraExhibitionNumber").textContent =
+        `EXTRA STAR ${String(index + 1).padStart(2, "0")} · EXTRA EXHIBITION`;
+    document.getElementById("extraExhibitionTitle").textContent =
+        artwork.title;
+    document.getElementById("extraExhibitionDescription").textContent =
+        artwork.description;
+
+    const modal = document.getElementById("extraExhibitionModal");
+    modal.classList.remove("image-preview");
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    animateArtworkTransition(
+        modal.querySelector(".extra-exhibition-content"),
+        0
+    );
+}
+
+function openYearImagePreview(sourceImage) {
+    const modal = document.getElementById("extraExhibitionModal");
+    const image = document.getElementById("extraExhibitionImage");
+    const title = sourceImage.alt || "Year image";
+
+    image.src = sourceImage.currentSrc || sourceImage.src;
+    image.alt = title;
+    document.getElementById("extraExhibitionNumber").textContent = "FULL IMAGE";
+    document.getElementById("extraExhibitionTitle").textContent = title;
+    document.getElementById("extraExhibitionDescription").textContent = "";
+
+    modal.classList.add("image-preview", "active");
+    document.body.style.overflow = "hidden";
+    animateArtworkTransition(
+        modal.querySelector(".extra-exhibition-content"),
+        0
+    );
+}
+
+function closeExtraExhibitionModal() {
+    const modal = document.getElementById("extraExhibitionModal");
+    modal.classList.remove("active", "image-preview");
+    if (!document.getElementById("modal").classList.contains("active")) {
+        document.body.style.overflow = "";
+    }
+}
+
+function closeExtraExhibitionOutside(event) {
+    if (event.target.id === "extraExhibitionModal") {
+        closeExtraExhibitionModal();
+    }
+}
+
+document.addEventListener("keydown", event => {
+    const modal = document.getElementById("extraExhibitionModal");
+    if (event.key === "Escape" && modal.classList.contains("active")) {
+        closeExtraExhibitionModal();
+    }
+});
+
+/* PHOTOBOOTH IMAGE PROTECTION AND FRAME REVEAL */
+
+const photoboothSection = document.getElementById("photobooth");
+
+photoboothSection.querySelectorAll(".heading-chibi").forEach(image => {
+    const hideUnavailableImage = () => {
+        console.error("Photobooth chibi image failed to load: " + image.src);
+        image.hidden = true;
+        image.style.display = "none";
+    };
+
+    if (image.complete && image.naturalWidth === 0) {
+        hideUnavailableImage();
+    } else {
+        image.addEventListener("error", hideUnavailableImage, { once: true });
+    }
+});
+
+photoboothSection.addEventListener("contextmenu", event => {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
+
+photoboothSection.addEventListener("dragstart", event => {
+    if (event.target.closest("img")) {
+        event.preventDefault();
+    }
+});
+
+if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    photoboothSection.classList.add("pb-motion-ready");
+
+    const backgroundObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+
+        photoboothSection.classList.add("pb-background-visible");
+        backgroundObserver.disconnect();
+    }, { threshold: 0.05 });
+    backgroundObserver.observe(photoboothSection);
+
+    const frameObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add("is-visible");
+            frameObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.12 });
+
+    photoboothSection.querySelectorAll(".preview-frame")
+        .forEach(frame => frameObserver.observe(frame));
+}
+
+</script>
+
+</body>
+</html>
+
+
